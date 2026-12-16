@@ -501,6 +501,10 @@ html,body{height:100%}
 @media(max-height:460px) and (min-aspect-ratio:3/2){#materi.mwide .mbody{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)!important}#materi.mwide #mtext{font-size:13px}}
 .mb2{position:absolute;width:30px;height:30px;animation:wig 2.4s ease-in-out infinite}
 #tart .dnd .dbin{min-width:0!important;padding:4px 5px!important}#tart .dnd .dbin .ico{width:40px!important;height:40px!important}#tart .dnd .dbin b{font-size:12px!important}#tart .dnd .dit{width:74px!important}#tart .dnd .dit .ico{width:32px!important;height:32px!important}#tart .dinfo{font-size:11px!important;line-height:1.2}
+#rotate.intro{display:grid;cursor:pointer}#rotate .rskip{display:none;margin-top:14px;font-size:13px;opacity:.75}#rotate.intro .rskip{display:block}
+.dit.dghost{position:fixed!important;z-index:50;pointer-events:none;margin:0;animation:none!important;transform-origin:0 0;box-sizing:border-box;box-shadow:0 8px 14px rgba(0,0,0,.3);opacity:1}
+@media(max-height:460px) and (min-aspect-ratio:3/2){#materi.mstack .mbody{grid-template-columns:1fr!important;grid-template-areas:"sd" "sp" "ch" "ig";grid-template-rows:auto}#materi.mstack .mside{display:none!important}}
+html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#2b1d3a"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script></head>
 <body>
@@ -671,7 +675,7 @@ html,body{height:100%}
     <div class="rang" id="rulas" hidden></div>
     <div class="eact"><button id="rid" class="big alt sm">Lihat Kartu Pelajar</button><button id="rmenu" class="big sm">Selesai ✔</button></div>
     </div><div class="ecol2">
-    <div class="rang"><b>Rangkuman materi</b><ul><li>Pengertian: sampah makanan adalah makanan atau sisa makanan yang tidak dimakan lalu dibuang. Sampah organik berasal dari makhluk hidup dan mudah terurai; sampah anorganik sulit terurai.</li><li>Pilah: sampah organik dipisahkan dari sampah anorganik supaya diolah sesuai sifatnya. Plastik tidak boleh tercampur dengan bahan kompos karena sulit terurai.</li><li>Cegah: ambil makanan secukupnya, berikan makanan yang belum disentuh ke teman, simpan yang masih utuh, dan jangan membeli melebihi kebutuhan. Sisa makanan yang dibiarkan membusuk, berbau, dan mengundang lalat.</li><li>Pilih dan olah: sisa sayur dan kulit buah cocok untuk komposter, tulang dan daging tidak. Langkahnya: pilih, potong kecil, campur daun kering supaya tidak terlalu basah, lalu biarkan terurai sambil diaduk agar udara masuk.</li><li>Hasil: bakteri dan jamur mengurai bahan menjadi kompos berwarna cokelat kehitaman dan berbau tanah, yang menyuburkan tanaman. Tetapi yang paling utama tetap mencegah makanan tersisa.</li></ul></div>
+    <div class="rang"><b>Rangkuman materi</b><ul><li>Pengertian: sampah makanan adalah makanan atau sisa makanan yang tidak dimakan lalu dibuang. Sampah organik berasal dari makhluk hidup dan mudah terurai; sampah anorganik sulit terurai.</li><li>Pilah: sampah organik dipisahkan dari sampah anorganik supaya diolah sesuai sifatnya. Plastik tidak boleh tercampur dengan bahan kompos karena sulit terurai.</li><li>Cegah: ambil makanan secukupnya, bagikan makanan yang masih utuh dan layak ke teman, simpan yang masih utuh, dan jangan membeli melebihi kebutuhan. Sisa makanan yang dibiarkan membusuk, berbau, dan mengundang lalat.</li><li>Pilih dan olah: sisa sayur dan kulit buah cocok untuk komposter, tulang dan daging tidak. Langkahnya: pilih, potong kecil, campur daun kering supaya tidak terlalu basah, lalu biarkan terurai sambil diaduk agar udara masuk.</li><li>Hasil: bakteri dan jamur mengurai bahan menjadi kompos berwarna cokelat kehitaman dan berbau tanah, yang menyuburkan tanaman. Tetapi yang paling utama tetap mencegah makanan tersisa.</li></ul></div>
     <details><summary>Log game sesi ini (untuk peneliti)</summary>
       <div class="scroll"><table id="rdatat"><thead><tr><th>No</th><th>Tantangan</th><th>Pilihan</th><th>Hasil</th><th>Poin</th><th>Durasi</th></tr></thead><tbody id="rdata"></tbody></table></div>
       <div class="row" style="margin-top:8px"><button id="copy" class="big sm alt">Salin log (CSV)</button><button id="dl1csv" class="big sm alt">Unduh CSV</button><button id="dl1json" class="big sm alt">Unduh JSON</button></div>
@@ -1000,7 +1004,7 @@ const Q = [
    ok:'Tepat! Nasi itu organik, kantong plastik anorganik. Plastik sulit terurai dan akan mengotori kompos, jadi dipisah dulu supaya nasinya bisa diolah menjadi kompos.', no:'Nasi memang organik, tapi kantongnya plastik yang sulit terurai. Kalau ikut masuk, plastik mengotori kompos. Pisahkan dulu: nasi ke tong organik, kantong ke tong anorganik.'},
   {who:'yolanda', tipe:'sikap', ff:'Makanan paling sering tersisa di piring karena kita mengambil lebih banyak dari yang bisa dihabiskan.', ffi:'omprengPenuh', q:'Temanmu berkata, "Ambil nasi sebanyak-banyaknya saja, sisanya kan bisa dijadikan kompos." Bagaimana sikapmu?', o:[{t:'Setuju, karena sisa makanan nanti jadi pupuk', i:'omprengPenuh'},{t:'Tetap ambil secukupnya, supaya makanan habis dan tidak ada yang terbuang', i:'omprengPas'}], a:1,
    ok:'Tepat! Ambil secukupnya membuat makananmu habis dan tidak ada yang terbuang. Kompos hanya untuk sisa yang tidak bisa dimakan. Mencegah tetap yang paling utama.', no:'Mengambil terlalu banyak membuat makanan tersisa dan terbuang. Kompos hanya untuk sisa yang tidak bisa dimakan, bukan alasan mengambil berlebihan. Mencegah lebih utama daripada mengolah.'},
-  {who:'raka', tipe:'sikap', ff:'Makanan yang dibagikan sebaiknya masih utuh dan belum disentuh, supaya tetap bersih dan aman dimakan teman.', ffi:'pisang', q:'Raka minta pisang utuh dari omprengmu yang tidak ingin kamu makan. Mengapa pisang itu lebih baik diberikan ke Raka daripada dibuang?', o:[{t:'Karena pisang yang masih utuh masih layak dan bisa dimakan teman', i:'pisang'},{t:'Karena makanan yang dibuang akan hilang sendiri dan tidak jadi sampah', i:'buang'}], a:0,
+  {who:'raka', tipe:'sikap', ff:'Makanan yang dibagikan sebaiknya masih utuh dan layak, supaya tetap bersih dan aman dimakan teman.', ffi:'pisang', q:'Raka minta pisang utuh dari omprengmu yang tidak ingin kamu makan. Mengapa pisang itu lebih baik diberikan ke Raka daripada dibuang?', o:[{t:'Karena pisang yang masih utuh masih layak dan bisa dimakan teman', i:'pisang'},{t:'Karena makanan yang dibuang akan hilang sendiri dan tidak jadi sampah', i:'buang'}], a:0,
    ok:'Tepat! Pisang yang masih utuh masih bersih dan layak dimakan. Kalau dimakan Raka, pisang itu tidak menjadi sampah makanan.', no:'Makanan yang dibuang tidak hilang sendiri, tapi menjadi sampah makanan. Pisang yang masih utuh masih layak dimakan. Berikan ke teman supaya tidak terbuang.'},
   {who:'naya', tipe:'sikap', item:'nasi', ff:'Sisa makanan yang membusuk mengeluarkan bau yang mengundang lalat. Lalat bisa membawa kuman dari sampah ke makanan kita.', ffi:'lalat', q:'Naya mau menyelipkan sisa nasinya di kolong meja dan baru membuangnya besok. Apa yang bisa terjadi kalau sisa nasi dibiarkan di kolong meja sampai besok?', o:[{t:'Nasinya tetap bersih karena tersembunyi di kolong meja', i:'bersih'},{t:'Nasinya membusuk, berbau, dan mengundang lalat ke kelas', i:'lalat'}], a:1,
    ok:'Tepat! Sisa nasi yang dibiarkan akan membusuk dan berbau. Baunya mengundang lalat pembawa kuman. Jadi buang sisa makanan ke tong organik hari itu juga.', no:'Disembunyikan tidak membuat nasi bersih. Sisa makanan yang dibiarkan akan membusuk, berbau, dan mengundang lalat pembawa kuman. Buang ke tong organik hari itu juga, ya.'},
@@ -1021,7 +1025,7 @@ const JI = ['jeruk','sayurBungkus','nasiKantong','omprengPenuh','pisang','nasi',
 function funfact(i){
   const q = Q[i]; if (!q.ff) return Promise.resolve();
   return new Promise(res => {
-    const b = $('#ffcard'), bt = $('#ffnext'), t0 = pnow(), ms = 6000; b.hidden = false; document.body.classList.add('indlg');
+    const b = $('#ffcard'), bt = $('#ffnext'), t0 = pnow(), ms = rdS(FFJ[i] + ' ' + q.ff, 4, 15) * 1000; b.hidden = false; document.body.classList.add('indlg');
     $('#ffi').src = svgURL(q.ffi || 'sampah'); $('#ffj').textContent = FFJ[i]; $('#fft').textContent = q.ff;
     bt.disabled = true; bt.textContent = 'Baca dulu...'; jingle([880,1175,1568], 80); requestAnimationFrame(fitFF);
     const bar = $('#ffbar'); bar.style.transition = 'none'; bar.style.width = '0'; void bar.offsetWidth; bar.style.transition = `width ${ms}ms linear`; bar.style.width = '100%';
@@ -1072,7 +1076,8 @@ function ask(i){
       $('#qfbt').innerHTML = '<b class="fbh"></b><span></span>'; $('#qfbt .fbh').textContent = ok ? '✔ Tepat! · +' + POIN.benar + ' poin' : '✘ Belum tepat · 0 poin'; $('#qfbt span').textContent = ok ? q.ok.replace(/^Tepat! /, '') : 'Tidak apa-apa, yuk kita pelajari bersama! ' + q.no; const tfb = pnow();
       const fbt = $('#qfbt').textContent; box.classList.add('answered'); requestAnimationFrame(() => box.scrollTop = box.scrollHeight);
       const nx = $('#qnext'); nextKey = null;
-      let n = Math.min(8, Math.max(5, Math.round(fbt.length / 20)));
+      let n = rdS(fbt, 4, 20);
+      fixW(nx, 'Baca dulu (' + n + ')', 'Lanjut');
       nx.disabled = true; nx.textContent = 'Baca dulu (' + n + ')';
       const lk = setInterval(() => { if (G.paused) return; n--; nx.textContent = 'Baca dulu (' + n + ')';
         if (n <= 0){ clearInterval(lk); nx.disabled = false; nx.textContent = 'Lanjut'; nx.focus({preventScroll:true}); nextKey = () => nx.click(); jingle([784,988]); } }, 1000);
@@ -1114,6 +1119,9 @@ function dndFly(from, bin){   // sampah terbang masuk ke tong, mengecil, lalu hi
   const dx = b.left + b.width/2 - (a.left + a.width/2), dy = b.top + b.height/3 - (a.top + a.height/2);
   g.animate([{transform:'none', opacity:1}, {transform:`translate(${dx*.5}px,${dy*.5 - 40}px) rotate(-15deg) scale(.9)`, opacity:1, offset:.5}, {transform:`translate(${dx}px,${dy}px) rotate(20deg) scale(.15)`, opacity:0}], {duration:600, easing:'ease-in'}).onfinish = () => g.remove();
 }
+const fixW = (b, ...t) => { b.style.minWidth = ''; const k = b.textContent; let w = 0; t.forEach(x => { b.textContent = x; w = Math.max(w, b.offsetWidth); }); b.textContent = k; if (w) b.style.minWidth = w + 'px'; };   // lebar tombol dikunci supaya teks di sampingnya tidak bergeser
+const nW = t => (String(t || '').match(/[A-Za-z0-9\u00C0-\u024F]+/g) || []).length, rdS = (t, lo, hi) => Math.min(hi, Math.max(lo, Math.round(nW(t) / 2.5)));   // waktu baca = jumlah kata / 2,5 kata per detik (dibatasi)
+const bdT = () => { const b = $('#mboard').cloneNode(true); b.querySelectorAll('.tcount,.dleft,.thand,.dhand').forEach(x => x.remove()); return b.textContent; };   // kata di papan (label kartu)
 function dndInit(root, tag, done){
   DD = {root, tag, done, drag:null, sel:null};
   setTimeout(() => { if (DD && DD.root === root && !root._tried) dndDemo(root); }, 500); dndLeft(root);
@@ -1121,7 +1129,7 @@ function dndInit(root, tag, done){
     e.preventDefault(); if (f.classList.contains('in')) return;
     root._tried = true; if (root._demo) root._demo(); sfxN('lift');
     DD.sel = f; root.querySelectorAll('.dit').forEach(x => x.classList.toggle('sel', x === f));
-    const rc = f.getBoundingClientRect(), g = f.cloneNode(true); g.className = 'dghost'; g.style.left = rc.left + 'px'; g.style.top = rc.top + 'px'; document.body.append(g);
+    const rc = f.getBoundingClientRect(), g = f.cloneNode(true), z = rc.width / (f.offsetWidth || rc.width); g.className = 'dit dghost'; g.style.width = f.offsetWidth + 'px'; g.style.left = rc.left + 'px'; g.style.top = rc.top + 'px'; g.style.transform = 'scale(' + (z * 1.06).toFixed(3) + ')'; document.body.append(g);   // ukuran & posisi sama dengan kartu aslinya, lalu mengikuti jari
     DD.drag = {f, g, dx:e.clientX - rc.left, dy:e.clientY - rc.top}; f.classList.add('lift');
   }));
   root.querySelectorAll('.dbin').forEach(b => b.addEventListener('click', () => { if (DD && DD.sel && !DD.sel.classList.contains('in')) dndDrop(DD.sel, b); }));   // cadangan: ketuk sampah, lalu ketuk tempat sampah
@@ -1254,6 +1262,8 @@ function ksInit(root, tag, done){   // siswa mengetuk langkah sesuai urutan; tia
 function fitMat(full){
   const box = $('#materi'), c = box.querySelector('.mcard'), el = $('#mtext'), keep = el.textContent;
   if (full != null) fitMat.full = full; else full = fitMat.full;
+  const mm = $('#materi'), bd = $('#mboard'), wide = () => bd.scrollWidth > bd.clientWidth + 2;   // papan terlalu lebar? kolom papan dilebarkan, kalau masih kurang ditumpuk
+  if (!mm.classList.contains('mdrag')){ mm.classList.remove('mwide', 'mstack'); c.style.zoom = 1; if (wide()) mm.classList.add('mwide'); if (wide()){ mm.classList.remove('mwide'); mm.classList.add('mstack'); } }
   if (full != null) el.textContent = full;
   fitZoom(box, c, .97, BIGZ());
   if (full != null) el.textContent = keep;
@@ -1266,6 +1276,10 @@ window.fitFF = () => { const b = $('#ffcard'); if (!b.hidden) fitZoom(b, b.query
 function fitZoom(box, c, safe = 1, max = 1){ const fits = () => box.scrollHeight <= box.clientHeight + 1 && box.scrollWidth <= box.clientWidth + 1; c.style.zoom = max; if (fits()) return max;
   let lo = .5, hi = max; for (let n = 0; n < 8; n++){ const m = (lo + hi) / 2; c.style.zoom = m; if (fits()) lo = m; else hi = m; }
   lo = Math.max(.5, lo * safe); c.style.zoom = lo; return lo; }
+// layar lain juga dijaga supaya muat tanpa digulir (HP maupun laptop)
+const FITS = '#opening,#form,#idbox,#tutor,#welcome,#menu,#pause,#setbox,#celeb,#ffcard';
+setInterval(() => document.querySelectorAll(FITS).forEach(b => { if (b.hidden) return; const c = b.firstElementChild; if (c && (b.scrollHeight > b.clientHeight + 1 || b.scrollWidth > b.clientWidth + 1)) fitZoom(b, c, 1, parseFloat(c.style.zoom) || 1); }), 250);
+addEventListener('resize', () => document.querySelectorAll(FITS).forEach(b => { const c = b.firstElementChild; if (c && b.id !== 'ffcard') c.style.zoom = ''; }));
 function fitEnd(){ const box = $('#end'); fitZoom(box, box.querySelector('.card')); }
 function materi(LIST = MATERI, who = 'saruwi', tag = 'Apel pagi · Materi dari Kepala Sekolah', role = 'Kepala Sekolah'){
   const MATERI = LIST;
@@ -1276,13 +1290,13 @@ function materi(LIST = MATERI, who = 'saruwi', tag = 'Apel pagi · Materi dari K
     const show = () => {
       const m = MATERI[i];
       $('#mdots').innerHTML = MATERI.map((_, k) => `<span class="${k < i ? 'd' : k === i ? 'c' : ''}"></span>`).join('');
-      $('#materi').classList.toggle('mwide', !!m.drag); $('#mjudul').textContent = m.j; $('#mboard').innerHTML = m.b(); if (m.tapAll){ tapGuide(); setTimeout(tapGuide, 700); } $('#ming').textContent = m.ing; show.t0 = pnow(); show.dd = !m.drag && !m.tapAll && !m.ks;
+      $('#materi').classList.toggle('mwide', !!m.drag); $('#materi').classList.toggle('mdrag', !!m.drag); $('#mjudul').textContent = m.j; $('#mboard').innerHTML = m.b(); if (m.tapAll){ tapGuide(); setTimeout(tapGuide, 700); } $('#ming').textContent = m.ing; show.t0 = pnow(); show.dd = !m.drag && !m.tapAll && !m.ks;
       if (m.ks) ksInit($('#mboard').querySelector('.ks'), tag, () => { show.dd = true; if (show.open) show.open(); });
       if (m.drag) dndInit($('#mboard').querySelector('.dnd'), m.drag, () => { show.dd = true; if (show.open) show.open(); });
       $('#ming').classList.remove('show'); if (m.tap) $('#ming').classList.add('show');
       fitMat(m.t);
       const el = $('#mtext'); let c = 0; clearInterval(ty);
-      const ms = tts ? Math.max(3000, m.t.length * 68) : (m.intro ? 8000 : Math.round(Math.min(14000, Math.max(7000, m.t.length * 1000 / 14))));   // waktu baca mengikuti panjang teks: ±14 huruf/detik, 7-14 dtk   // pembuka 10 dtk, materi 15 dtk, materi panjang 20 dtk   // perkiraan lama guru berbicara
+      const ms = rdS(m.t + ' ' + (m.ing || '') + ' ' + bdT(), 6, 30) * 1000;   // waktu baca mengikuti panjang teks: ±14 huruf/detik, 7-14 dtk   // pembuka 10 dtk, materi 15 dtk, materi panjang 20 dtk   // perkiraan lama guru berbicara
       const per = m.t.length / (ms / 40);
       el.textContent = ''; ty = setInterval(() => { c += 1; el.textContent = m.t.slice(0, c); if (c >= m.t.length){ clearInterval(ty); $('#ming').classList.add('show'); fitMat(); } }, 28);   // efek ketik ±35 huruf/detik
       const bt = $('#mnext'); bt.disabled = true; bt.textContent = m.last ? (who === 'agus' ? 'Siap, Pak!' : 'Siap, Bu!') : 'Lanjut';
@@ -1511,7 +1525,7 @@ async function kelas(){            // adegan duduk, belajar, dan makan MBG di Ke
   const n = N.naya; n.sit = false; await walkNPC(n, 590, 384, 60); await walkNPC(n, 478, 384, 60); n.flip = true;
   await say('naya', '{n}, aku sudah kenyang. Sisa nasiku kuselipkan di kolong meja saja, ya. Besok baru kubuang.', 'bingung');
   ok = await ask(5);
-  if (ok){ await say('me', 'Jangan, Naya. Nanti busuk, bau, dan banyak lalat. Nasimu yang belum disentuh simpan saja di kotak makan, lalu bawa pulang.'); await say('naya', 'Iya juga, ya. Kusimpan di kotak makan, deh!', 'senang'); }
+  if (ok){ await say('me', 'Jangan, Naya. Nanti busuk, bau, dan banyak lalat. Nasimu yang masih utuh simpan saja di kotak makan, lalu bawa pulang.'); await say('naya', 'Iya juga, ya. Kusimpan di kotak makan, deh!', 'senang'); }
   else await say('naya', 'Ternyata kalau dibiarkan, nasinya membusuk dan mengundang lalat, ya. Kusimpan di kotak makan saja, deh.', 'bingung');
   closeDlg(); await walkNPC(n, 590, 384, 60); await walkNPC(n, 612, 361, 60); n.sit = true;
   G.omp = null; G.makan = null; G.makanB = null; G.phase = 'Jam istirahat';
@@ -2327,6 +2341,6 @@ Promise.all(files.map(f => new Promise((res, rej) => {
 <li><b>3</b><svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="8" fill="#3f9a43" stroke="#2b1d14" stroke-width="3"/><path d="M16 28c0-8 8-12 16-12 0 8-6 14-16 12z" fill="#bfeaa8"/></svg><span>Buka game dari <u>ikon baru</u> di layar HP</span></li></ol>
 <p>Kalau dibuka dari ikon itu, bar Safari hilang dan game memenuhi layar. Tombol Bagikan ada di bar Safari (atas atau bawah layar).</p>
 <button id="fsok">Mengerti</button></div></div>
-<div id="rotate"><div><div class="rph"></div><b>Putar HP-mu</b>Mainkan dalam posisi mendatar (landscape) supaya semua terlihat.<br><small style="opacity:.8">Matikan kunci rotasi layar kalau HP tidak ikut berputar.</small></div></div>
+<div id="rotate"><div><div class="rph"></div><b>Putar HP-mu</b>Mainkan dalam posisi mendatar (landscape) supaya semua terlihat.<br><small style="opacity:.8">Matikan kunci rotasi layar kalau HP tidak ikut berputar.</small><small class="rskip">Ketuk layar untuk lanjut</small></div></div><script>(function(){var r=document.getElementById("rotate");r.classList.add("intro");var h=function(){r.classList.remove("intro")};r.addEventListener("click",h);setTimeout(h,3500);})();</script>
 </body>
 </html>
