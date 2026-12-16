@@ -152,7 +152,7 @@ body.cutscene #hcard,body.cutscene #objw,body.cutscene #hbtn,body.cutscene #hchi
 #dnext{position:absolute;right:14px;bottom:6px;font-family:"Pixelify Sans",system-ui,sans-serif;font-size:14px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.2}}
 /* soal */
-#qbox{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(860px,calc((100vw - 20px) / var(--k,1)));max-height:calc((100vh - 24px) / var(--k,1));overflow:auto;padding:14px 16px;z-index:6}
+#qbox{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(860px,calc((100vw - 20px) / var(--k,1)));max-height:calc((var(--ih,100vh) - 24px) / var(--k,1));overflow:auto;padding:14px 16px;z-index:6}
 .qhead{display:grid;grid-template-columns:80px 1fr;gap:12px;align-items:center}
 #qpor,#mpor{width:80px;height:80px;background:#f3e3bb;border:3px solid var(--ink);border-radius:6px}
 #qnum,#mnum{font-family:"Pixelify Sans",system-ui,sans-serif;font-size:14px;color:#8a6a2a}
@@ -477,6 +477,10 @@ summary{font-weight:800;cursor:pointer}
 @media (orientation:portrait) and (pointer:coarse){#rotate{display:grid}}
 #rotate.intro{display:grid;cursor:pointer}#rotate .rskip{display:none;margin-top:14px;font-size:13px;opacity:.75}#rotate.intro .rskip{display:block}
 #mboard figure:not(.dit){width:fit-content!important;min-width:96px!important;max-width:124px!important;flex-shrink:0}#mboard figure em.fl,#mboard figure em{white-space:normal;max-width:100%;box-sizing:border-box}#mboard figure figcaption,#mboard figure em,#mboard figure span{overflow-wrap:normal;word-break:keep-all;hyphens:none}
+#dlg{bottom:auto!important;top:calc(var(--vvh,100vh) / var(--k,1) - 14px);transform:translate(-50%,-100%)!important}
+body.touch #dlg{top:calc(var(--vvh,100vh) / var(--k,1) - 8px)}
+#qbox{bottom:auto!important;top:calc(var(--vvh,100vh) / var(--k,1) - 12px);transform:translate(-50%,-100%)!important}
+#ktime{bottom:auto!important;top:calc(var(--vvh,100vh) - 14px);transform:translate(-50%,-100%)!important}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#2b1d3a"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script></head>
@@ -1664,7 +1668,10 @@ async function apel(){
 }
 // ---------- kamera & gambar ----------
 let cam = {x:0, y:0}, S = 1, VW = 0, VH = 0, ZF = 1;
-function resize(){
+// tinggi layar yang benar-benar terlihat (iPhone Safari: bar bawah/tab menutupi sebagian innerHeight)
+const setVV = () => { const h = window.visualViewport ? Math.min(innerHeight, visualViewport.height) : innerHeight; document.documentElement.style.setProperty('--ih', h + 'px'); document.documentElement.style.setProperty('--vvh', h + 'px'); };
+if (window.visualViewport) visualViewport.addEventListener('resize', setVV); setVV();
+function resize(){ setVV();
   const d = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
   cv.width = Math.round(w*d); cv.height = Math.round(h*d);
   S = Math.min(cv.width/1250, cv.height/830); { const k = Math.round(S*3); if (k >= 1 && Math.abs(k/3 - S)/S < .16) S = k/3; }   // 1 piksel gambar = bilangan bulat piksel layar, agar tidak pecah
