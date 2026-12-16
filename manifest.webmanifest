@@ -1,6 +1,6 @@
 {
- "name": "Waste Warrior",
- "short_name": "Waste Warrior",
+ "name": "Waste Warrior Adventure",
+ "short_name": "WW Adventure",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",
