@@ -477,6 +477,31 @@ summary{font-weight:800;cursor:pointer}
 @media (orientation:portrait) and (pointer:coarse){#rotate{display:grid}}
 #rotate.intro{display:grid;cursor:pointer}#rotate .rskip{display:none;margin-top:14px;font-size:13px;opacity:.75}#rotate.intro .rskip{display:block}
 #mboard figure:not(.dit){width:fit-content!important;min-width:96px!important;max-width:124px!important;flex-shrink:0}#mboard figure em.fl,#mboard figure em{white-space:normal;max-width:100%;box-sizing:border-box}#mboard figure figcaption,#mboard figure em,#mboard figure span{overflow-wrap:normal;word-break:keep-all;hyphens:none}
+
+/* v14: materi penuh layar, tulisan kiri, gambar kanan */
+@media (orientation:landscape){
+#materi{padding:6px;place-items:stretch;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#materi .mcard{width:auto;max-width:none;height:100%;box-sizing:border-box;grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch}
+#materi .mbody,#materi .mmain{min-height:0}#materi .chalk{min-height:0;overflow:hidden}#materi .mspeech{min-height:0}
+#materi #mtext{font-size:15px;line-height:1.42;min-height:0}#materi #ming{font-size:14px;padding:4px 10px}#materi .mcard{padding:8px 12px;gap:6px}#materi .mside canvas{width:80px;height:80px}#materi .mbody{grid-template-columns:92px 1fr;gap:10px}
+#materi .mbody{align-items:stretch}
+#materi .mmain{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);grid-template-rows:minmax(0,1fr) auto;gap:10px;align-items:stretch}
+#materi .mspeech{grid-column:1;grid-row:1;display:flex;align-items:center}
+#materi #ming{grid-column:1;grid-row:2;margin:0}
+#materi .chalk{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;justify-content:center;margin:0}
+#materi .mrow2{flex-wrap:wrap;justify-content:center}#materi .mrow2 .mgrp{flex:1 1 100%}#materi .mrow2 .mg{flex-wrap:wrap;justify-content:center}
+#materi #mboard{max-width:100%}
+}
+
+/* v14: kartu hasil rapi */
+#end .ecol1 .res dl{grid-template-columns:max-content max-content max-content max-content;gap:3px 10px;font-size:13.5px;align-items:baseline}
+#end .ecol1 .res dt,#end .ecol1 .res dd{white-space:nowrap}
+#end .ecol1 .res dt:nth-of-type(even){padding-left:6px}
+#end .ecol1 #rsash{display:none}
+#end .ecol1 .res{align-items:center}
+#end .ecol1 .pinw{justify-content:center}
+#end #rstars{font-size:14px}#end #rstars small{display:inline;margin-left:4px}
+.dghost .ghand{position:absolute;right:-6px;bottom:-16px;font-size:24px;line-height:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35));pointer-events:none}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#2b1d3a"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script></head>
@@ -647,7 +672,7 @@ summary{font-weight:800;cursor:pointer}
     <div class="rang" id="rulas" hidden></div>
     <div class="eact"><button id="rid" class="big alt sm">Lihat Kartu Pelajar</button><button id="rmenu" class="big sm">Selesai ✔</button></div>
     </div><div class="ecol2">
-    <div class="rang"><b>Rangkuman materi</b><ul><li>Pengertian: sampah makanan adalah makanan atau sisa makanan yang tidak dimakan lalu dibuang. Sampah organik berasal dari makhluk hidup dan mudah terurai; sampah anorganik sulit terurai.</li><li>Pilah: sampah organik dipisahkan dari sampah anorganik supaya diolah sesuai sifatnya. Plastik tidak boleh tercampur dengan bahan kompos karena sulit terurai.</li><li>Cegah: ambil makanan secukupnya, bagikan makanan yang masih utuh dan layak ke teman, simpan yang masih utuh, dan jangan membeli melebihi kebutuhan. Sisa makanan yang dibiarkan membusuk, berbau, dan mengundang lalat.</li><li>Pilih dan olah: sisa sayur dan kulit buah cocok untuk komposter, tulang dan daging tidak. Langkahnya: pilih, potong kecil, campur daun kering supaya tidak terlalu basah, lalu biarkan terurai sambil diaduk agar udara masuk.</li><li>Hasil: bakteri dan jamur mengurai bahan menjadi kompos berwarna cokelat kehitaman dan berbau tanah, yang menyuburkan tanaman. Tetapi yang paling utama tetap mencegah makanan tersisa.</li></ul></div>
+    <div class="rang"><b>Rangkuman materi</b><ul><li>Sampah makanan: makanan atau bagian makanan yang tidak dimakan, lalu dibuang.</li><li>Organik mudah terurai. Anorganik (plastik, kaleng) sulit terurai.</li><li>Pilah sampah supaya plastik tidak tercampur bahan kompos.</li><li>Cegah: habiskan porsimu, bagikan makanan utuh, jajan secukupnya.</li><li>Kompos: pilih sisa sayur dan kulit buah, potong kecil, aduk. Bakteri dan jamur mengubahnya menjadi pupuk.</li></ul></div>
     <details><summary>Log game sesi ini (untuk peneliti)</summary>
       <div class="scroll"><table id="rdatat"><thead><tr><th>No</th><th>Tantangan</th><th>Pilihan</th><th>Hasil</th><th>Poin</th><th>Durasi</th></tr></thead><tbody id="rdata"></tbody></table></div>
       <div class="row" style="margin-top:8px"><button id="copy" class="big sm alt">Salin log (CSV)</button><button id="dl1csv" class="big sm alt">Unduh CSV</button><button id="dl1json" class="big sm alt">Unduh JSON</button></div>
@@ -997,7 +1022,7 @@ const JI = ['jeruk','sayurBungkus','nasiKantong','omprengPenuh','pisang','nasi',
 function funfact(i){
   const q = Q[i]; if (!q.ff) return Promise.resolve();
   return new Promise(res => {
-    const b = $('#ffcard'), bt = $('#ffnext'), t0 = pnow(), ms = rdS(FFJ[i] + ' ' + q.ff, 4, 15) * 1000; b.hidden = false; document.body.classList.add('indlg');
+    const b = $('#ffcard'), bt = $('#ffnext'), t0 = pnow(), ms = 7000;   // user: 7 dtk b.hidden = false; document.body.classList.add('indlg');
     $('#ffi').src = svgURL(q.ffi || 'sampah'); $('#ffj').textContent = FFJ[i]; $('#fft').textContent = q.ff;
     bt.disabled = true; bt.textContent = 'Baca dulu...'; jingle([880,1175,1568], 80);
     const bar = $('#ffbar'); bar.style.transition = 'none'; bar.style.width = '0'; void bar.offsetWidth; bar.style.transition = `width ${ms}ms linear`; bar.style.width = '100%';
@@ -1048,7 +1073,7 @@ function ask(i){
       $('#qfbt').innerHTML = '<b class="fbh"></b><span></span>'; $('#qfbt .fbh').textContent = ok ? '✔ Tepat! · +' + POIN.benar + ' poin' : '✘ Belum tepat · 0 poin'; $('#qfbt span').textContent = ok ? q.ok.replace(/^Tepat! /, '') : 'Tidak apa-apa, yuk kita pelajari bersama! ' + q.no; const tfb = pnow();
       const fbt = $('#qfbt').textContent; box.classList.add('answered'); requestAnimationFrame(() => box.scrollTop = box.scrollHeight);
       const nx = $('#qnext'); nextKey = null;
-      let n = ok ? 5 : 8;   // baca umpan balik: tepat 5 dtk, belum tepat 8 dtk (permintaan user)
+      let n = 7;   // user: 7 dtk   // baca umpan balik: tepat 5 dtk, belum tepat 8 dtk (permintaan user)
       fixW(nx, 'Baca dulu (' + n + ')', 'Lanjut');
       nx.disabled = true; nx.textContent = 'Baca dulu (' + n + ')';
       const lk = setInterval(() => { if (G.paused) return; n--; nx.textContent = 'Baca dulu (' + n + ')';
@@ -1101,8 +1126,11 @@ function dndInit(root, tag, done){
     e.preventDefault(); if (f.classList.contains('in')) return;
     root._tried = true; if (root._demo) root._demo(); sfxN('lift');
     DD.sel = f; root.querySelectorAll('.dit').forEach(x => x.classList.toggle('sel', x === f));
-    const rc = f.getBoundingClientRect(), g = f.cloneNode(true), z = rc.width / (f.offsetWidth || rc.width); g.className = 'dit dghost'; g.style.width = f.offsetWidth + 'px'; g.style.left = rc.left + 'px'; g.style.top = rc.top + 'px'; g.style.transform = 'scale(' + (z * 1.06).toFixed(3) + ')'; document.body.append(g);   // ukuran & posisi sama dengan kartu aslinya, lalu mengikuti jari
-    DD.drag = {f, g, dx:e.clientX - rc.left, dy:e.clientY - rc.top}; f.classList.add('lift');
+    let z = 1; for (let el = f; el && el.nodeType === 1; el = el.parentElement){ const v = parseFloat(getComputedStyle(el).zoom); if (v > 0) z *= v; }   // v14: skala dari zoom layar, tidak bergantung pada koordinat kartu
+    const g = f.cloneNode(true), w = f.offsetWidth, h = f.offsetHeight, sc = z * 1.06; g.className = 'dit dghost'; g.style.width = w + 'px'; g.style.transform = 'scale(' + sc.toFixed(3) + ')';
+    g.insertAdjacentHTML('beforeend', '<span class="ghand">👆</span>');
+    const dx = w * sc / 2, dy = h * sc * .75; g.style.left = (e.clientX - dx) + 'px'; g.style.top = (e.clientY - dy) + 'px'; document.body.append(g);   // sampah menempel di ujung jari dan ikut bergerak
+    DD.drag = {f, g, dx, dy}; f.classList.add('lift');
   }));
   root.querySelectorAll('.dbin').forEach(b => b.addEventListener('click', () => { if (DD && DD.sel && !DD.sel.classList.contains('in')) dndDrop(DD.sel, b); }));   // cadangan: ketuk sampah, lalu ketuk tempat sampah
 }
@@ -1235,7 +1263,12 @@ function fitMat(full){
   const box = $('#materi'), c = box.querySelector('.mcard'), el = $('#mtext'), keep = el.textContent;
   if (full != null) fitMat.full = full; else full = fitMat.full;
   if (full != null) el.textContent = full;
-  fitZoom(box, c, .96);
+  const ch = box.querySelector('.chalk'); c.style.zoom = 1;
+  const mb = $('#mboard'); if (mb) mb.style.zoom = 1;
+  if (matchMedia('(orientation:landscape)').matches && ch && mb){   // v14: panel tetap penuh; hanya isi papan gambar yang menyesuaikan
+    let z = 1; while (ch.scrollHeight > ch.clientHeight + 1 && z > .62){ z -= .04; mb.style.zoom = z; }
+    if (box.scrollHeight > box.clientHeight + 1) fitZoom(box, c, .96); }
+  else fitZoom(box, c, .96);
   if (full != null) el.textContent = keep;
 }
 window.fitMat = () => fitMat();
@@ -1259,7 +1292,7 @@ function materi(LIST = MATERI, who = 'saruwi', tag = 'Apel pagi · Materi dari K
       $('#ming').classList.remove('show'); if (m.tap) $('#ming').classList.add('show');
       fitMat(m.t);
       const el = $('#mtext'); let c = 0; clearInterval(ty);
-      const ms = rdS(m.t + ' ' + (m.ing || '') + ' ' + bdT(), 6, 30) * 1000;   // waktu baca mengikuti panjang teks: ±14 huruf/detik, 7-14 dtk   // pembuka 10 dtk, materi 15 dtk, materi panjang 20 dtk   // perkiraan lama guru berbicara
+      const ms = 7000;   // user: materi 7 dtk   // waktu baca mengikuti panjang teks: ±14 huruf/detik, 7-14 dtk   // pembuka 10 dtk, materi 15 dtk, materi panjang 20 dtk   // perkiraan lama guru berbicara
       const per = m.t.length / (ms / 40);
       el.textContent = ''; ty = setInterval(() => { c += 1; el.textContent = m.t.slice(0, c); if (c >= m.t.length){ clearInterval(ty); $('#ming').classList.add('show'); fitMat(); } }, 28);   // efek ketik ±35 huruf/detik
       const bt = $('#mnext'); bt.disabled = true; bt.textContent = m.last ? (who === 'agus' ? 'Siap, Pak!' : 'Siap, Bu!') : 'Lanjut';
