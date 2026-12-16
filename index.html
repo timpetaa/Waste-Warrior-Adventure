@@ -47,7 +47,7 @@
 :root{color-scheme:dark;--plum:#2b2135;--ink:#2b1d14;--paper:#fff6dc;--leaf:#3f9a43;--leafd:#2a6b2e;--sun:#ffd23f;--red:#d8452f;--sky:#7fd3ff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--plum);overflow:hidden;font:600 17px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:none}
-canvas#cv{position:fixed;left:0;top:0;width:var(--vw,100vw);height:var(--vh,100vh);display:block}
+canvas#cv{position:fixed;left:0;top:0;right:0;bottom:0;width:100%;height:100%;display:block}
 canvas{image-rendering:pixelated}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -286,7 +286,7 @@ body.touch.indlg #pad,body.touch.indlg #talk{display:none}
 .kst small{font-size:11px;font-weight:700;color:#2f7a33;line-height:1.15;min-height:2.3em}.kst.next{outline:3px solid var(--sun);animation:popin .45s both,pulse 1.2s 1s infinite}.kst.done{background:#dff3d6;border-color:#2f7a33}.kst.shake{animation:shake .35s}
 .kcap{margin:0;color:#fffbe8;font-weight:800;font-size:14px;text-align:center!important}
 .kdiag{display:flex;gap:16px;align-items:center;justify-content:center;width:100%}.kdiag .kstage{grid-row:auto}
-.klab{list-style:none;margin:0;padding:0;display:grid;gap:6px}.klab li{display:flex;gap:8px;align-items:center;background:#fff6dc;color:var(--ink);border:3px solid var(--ink);border-radius:8px;padding:4px 10px;font-size:14px;animation:popin .45s both}.klab li:nth-child(2){animation-delay:.3s}.klab li:nth-child(3){animation-delay:.6s}.klab .ico{width:30px;height:30px}
+.klab{list-style:none;margin:0;padding:0;display:grid;gap:6px}.klab li{display:flex;gap:8px;align-items:center;background:#fff6dc;color:var(--ink);border:3px solid var(--ink);border-radius:8px;padding:4px 10px;font-size:14px;animation:popin .45s both}.klab li:nth-child(2){animation-delay:.3s}.klab li:nth-child(3){animation-delay:.6s}.klab .ico{width:38px;height:38px}
 .tline{display:grid;gap:8px;width:100%}.tbar{position:relative;height:18px;border:3px solid var(--ink);border-radius:999px;background:#fff6dc;overflow:hidden}.tbar i{position:absolute;inset:0;width:0;background:#8bc34a;animation:tfill 4s linear infinite}.tbar span{position:relative;display:block;text-align:center;font-size:11px;font-weight:900;color:var(--ink);line-height:12px}
 @keyframes tfill{to{width:100%}}
 .micro{position:relative;width:130px;height:120px}.micro .kbin{position:absolute;left:15px;bottom:0;width:100px;height:100px}
@@ -465,11 +465,44 @@ summary{font-weight:800;cursor:pointer}
 
 .ditems{align-items:stretch}
 
-html,body{height:var(--vh,100%)}.screen{height:var(--vh,100%)}
+html,body{height:100%}
 #opening .logo .lsub{display:block;font-size:.42em;letter-spacing:2px;color:#fff;margin-top:4px}
+
+/* p51: tombol layar penuh */
+#fsbtn{position:fixed;right:10px;top:10px;z-index:200;font:800 14px/1 Nunito,system-ui,sans-serif;color:#2b1d14;background:#ffd23f;border:3px solid #2b1d14;border-radius:999px;padding:7px 14px;box-shadow:0 3px 0 rgba(0,0,0,.35);cursor:pointer}
+#fsbtn[hidden],#fsguide[hidden]{display:none!important}
+#fsguide{position:fixed;inset:0;z-index:210;display:grid;place-items:center;background:rgba(20,14,24,.72);font:600 15px/1.4 Nunito,system-ui,sans-serif;color:#2b1d14}
+#fsguide .fg{width:min(560px,92vw);max-height:92%;overflow:auto;background:#fff6dc;border:4px solid #2b1d14;border-radius:14px;padding:12px 16px;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+#fsguide h3{margin:0 0 6px;font:700 20px "Pixelify Sans",system-ui,sans-serif;color:#2f7a33}
+#fsguide ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#fsguide li{display:grid;justify-items:center;gap:4px;text-align:center;background:#fff;border:3px solid #2b1d14;border-radius:10px;padding:8px 6px;font-weight:800;font-size:13px}
+#fsguide li b{width:24px;height:24px;border-radius:50%;background:#ffd23f;border:2px solid #2b1d14;display:grid;place-items:center;font-size:13px}
+#fsguide li svg{width:34px;height:34px}#fsguide li{padding:6px 6px!important;gap:3px!important}#fsguide .fg{padding:10px 14px!important}#fsguide h3{font-size:18px!important}
+#fsguide p{margin:8px 0 6px;font-size:13px}
+#fsguide button{font:800 15px Nunito,system-ui,sans-serif;background:#3f9a43;color:#fff;border:3px solid #2b1d14;border-radius:8px;padding:6px 18px;cursor:pointer}
+
+/* p52: ajakan memutar HP ke posisi mendatar */
+#rotate{display:none;position:fixed;inset:0;z-index:500;background:#2b2135;color:#fff6dc;place-items:center;text-align:center;font:800 18px/1.4 Nunito,system-ui,sans-serif;padding:24px}
+#rotate .rph{width:70px;height:120px;margin:0 auto 18px;border:6px solid #ffd23f;border-radius:14px;position:relative;animation:rotph 2.4s ease-in-out infinite}
+#rotate .rph::after{content:'';position:absolute;left:50%;bottom:6px;width:16px;height:4px;margin-left:-8px;border-radius:2px;background:#ffd23f}
+#rotate b{display:block;font:700 24px "Pixelify Sans",system-ui,sans-serif;color:#ffd23f;margin-bottom:6px}
+@keyframes rotph{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:portrait) and (pointer:coarse){#rotate{display:grid}}
+
+/* p52: drag and drop lebih besar */
+.dit{width:86px!important}.dit .ico{width:40px!important;height:40px!important}.dit figcaption{font-size:12px!important}.dbin{min-width:104px!important;padding:8px 8px!important}.dbin .ico.lg,.dbin .ico{width:58px!important;height:58px!important}.dbin b{font-size:14px!important}
+@media(max-height:460px) and (min-aspect-ratio:3/2){#materi .mbody{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;grid-template-areas:"sd ch" "sp ch" "ig ch";grid-template-rows:auto auto 1fr;gap:6px 10px;align-items:start}
+ #materi .mmain{display:contents}#materi .mside{grid-area:sd;display:flex!important;align-items:center;gap:8px;text-align:left}#materi .mside canvas{width:44px;height:44px;border-width:2px}#materi .mside b{font-size:16px}#materi .mside small{font-size:12px}
+ #materi .mspeech{grid-area:sp}#materi .mspeech::before{display:none}#materi .chalk{grid-area:ch;align-self:stretch;display:flex;flex-direction:column;justify-content:center}#materi #ming{grid-area:ig}#materi .chalk>#mboard{width:100%}#materi #mtext{min-height:0}#materi .mtop{display:none}#materi .mcard{gap:6px;padding:8px 10px}}
+@media(max-height:460px){#materi.screen,#ffcard.screen{zoom:1;padding:4px 6px}#materi .mcard{width:100%;max-width:none}#ffcard .ffc{width:min(620px,100%)}}
+#materi .chalk p,#materi .chalk .kcap,#materi .chalk li,#materi .chalk span{text-align:center!important;text-align-last:center!important;word-spacing:normal}
+.kst .ico{width:40px;height:40px}
+@media(max-height:460px){#materi .ksteps{grid-template-columns:repeat(2,1fr);gap:8px 10px}#materi .kst .ico{width:38px;height:38px}#materi .kst{font-size:12px;padding:5px 4px}#materi .kst small{min-height:0}#materi .ks{grid-template-columns:96px 1fr}}
+@media(max-height:460px) and (min-aspect-ratio:3/2){#materi.mwide .mbody{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)!important}#materi.mwide #mtext{font-size:13px}}
+.mb2{position:absolute;width:30px;height:30px;animation:wig 2.4s ease-in-out infinite}
+#tart .dnd .dbin{min-width:0!important;padding:4px 5px!important}#tart .dnd .dbin .ico{width:40px!important;height:40px!important}#tart .dnd .dbin b{font-size:12px!important}#tart .dnd .dit{width:74px!important}#tart .dnd .dit .ico{width:32px!important;height:32px!important}#tart .dinfo{font-size:11px!important;line-height:1.2}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#2b1d3a"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
-</head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#2b1d3a"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script></head>
 <body>
 <canvas id="cv"></canvas>
 <div id="loading">Memuat Waste Warrior Adventure...<div class="track"><div id="bar"></div></div></div>
@@ -617,6 +650,7 @@ html,body{height:var(--vh,100%)}.screen{height:var(--vh,100%)}
 <div id="setbox" class="screen" hidden><div class="mini panel"><h2>Pengaturan</h2>
   <label class="tg">Musik<input type="checkbox" id="tmus" checked></label>
   <label class="tg">Efek suara<input type="checkbox" id="tsfx" checked></label>
+  <button id="setfs" class="big" style="background:#ffd23f;color:#2b1d14" onclick="layarPenuh()">⛶ Layar penuh</button>
   <button id="setclose" class="big">Selesai</button></div></div>
 
 <div id="pad"><div id="knob"></div></div>
@@ -695,7 +729,7 @@ const SV = {
   komposter:`<path d="M14 20h36v36H14z" fill="#3f9a43" ${O}/><path d="M10 12h44v10H10z" fill="#2a6b2e" ${O}/><path d="M22 46h20" stroke="#6b4a2a" stroke-width="6"/><path d="M32 40c-8 0-10-10-2-16 6 2 10 10 2 16z" fill="#c9f0a8" ${O}/><path d="M40 56v4h6v-4" ${O} fill="#6b4a2a"/>`,
   rusak:`<path d="M4 56h56" ${O}/><path d="M6 56l6-10 8 4 6-8 8 6 6-6 8 4 6 10z" fill="#8a6a4a" ${O}/><path d="M18 46V24M18 30l-7-6M18 34l7-8M18 26l-3-8" stroke="#5a3e26" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M36 22c0-6 6-8 9-5 2-5 10-4 11 2 5 0 6 7 1 8H38c-3 0-4-3-2-5z" fill="#8b8f96" ${O}/><path d="M40 50l3-4 3 4M48 52l2-3 2 3" stroke="#6b8f3a" stroke-width="3" fill="none"/><ellipse cx="44" cy="52" rx="8" ry="2" fill="#6b7a3a" opacity=".7"/>`,
   ffKompos:`<path d="M6 54c6-14 46-14 52 0z" fill="#7a5230" ${O}/><path d="M14 50h4M26 46h3M40 48h4M48 51h3" stroke="#a87a4a" stroke-width="3"/><path d="M32 46V24" stroke="#3f9a43" stroke-width="4"/><path d="M32 30c-10 0-14-8-12-14 8 0 12 6 12 14zM32 26c10 0 14-8 12-14-8 0-12 6-12 14z" fill="#5bb450" ${O}/>`,
-  ffJam:`<path d="M16 6h32M16 58h32" ${O}/><path d="M20 8c0 14 12 16 12 24S20 42 20 56h24c0-14-12-16-12-24s12-10 12-24z" fill="#fff6dc" ${O}/><path d="M24 52c2-6 6-8 8-8s6 2 8 8z" fill="#e3b35a"/><path d="M27 14h10l-2 6h-6z" fill="#e3b35a"/><text x="52" y="40" font-size="10" font-weight="700" fill="#2b1d14">100+</text>`,
+  ffJam:`<path d="M16 6h32M16 58h32" ${O}/><path d="M20 8c0 14 12 16 12 24S20 42 20 56h24c0-14-12-16-12-24s12-10 12-24z" fill="#fff6dc" ${O}/><path d="M24 52c2-6 6-8 8-8s6 2 8 8z" fill="#e3b35a"/><path d="M27 14h10l-2 6h-6z" fill="#e3b35a"/>`,
   ffSerpih:`<path d="M4 30h56v26H4z" fill="#8a6a4a" ${O}/><path d="M4 30c10-4 20 4 28 0s18-4 28 0" stroke="#5bb450" stroke-width="5" fill="none"/><rect x="12" y="38" width="5" height="4" fill="#2f80c8"/><rect x="26" y="46" width="4" height="4" fill="#e0453a"/><rect x="40" y="40" width="5" height="3" fill="#ffd23f"/><rect x="48" y="49" width="4" height="4" fill="#9fd6f5"/><rect x="18" y="49" width="3" height="3" fill="#ff6b8a"/>`,
   ffGrafik:`<circle cx="32" cy="34" r="24" fill="#e7b416" ${O}/><path d="M32 34V10a24 24 0 0 1 22.8 31.4z" fill="#3f9a43" ${O}/><text x="38" y="30" font-size="11" font-weight="700" fill="#fff">40%</text>`,
   ffDunia:`<circle cx="32" cy="32" r="24" fill="#7fd3ff" ${O}/><path d="M18 18c6 2 8 8 4 12s2 10-2 14M38 12c-2 6 4 8 8 6 4 4 2 12-4 14-4 2-2 10 4 12" fill="#5bb450" ${O}/><path d="M32 50c-6-5-10-8-10-12a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-4 7-10 12z" fill="#ff6b8a" ${O}/>`,
@@ -716,10 +750,13 @@ SV.crown = `<path d="M8 46 L4 16 L20 30 L32 8 L44 30 L60 16 L56 46 Z" fill="#ffd
 const O2 = 'stroke="#2b1d14" stroke-width="2" stroke-linejoin="round"';
 const TRAY = f => `<rect x="3" y="14" width="58" height="40" rx="7" fill="#cfd5dc" ${O}/><rect x="7" y="18" width="25" height="32" rx="4" fill="#eef1f4" ${O2}/><rect x="35" y="18" width="22" height="9" rx="3" fill="#eef1f4" ${O2}/><rect x="35" y="29.5" width="22" height="9" rx="3" fill="#eef1f4" ${O2}/><rect x="35" y="41" width="22" height="9" rx="3" fill="#eef1f4" ${O2}/>` + f;
 const T_SAYUR = `<path d="M37 26c1-5 5-6 7-3 2-4 7-4 9 0 1-1 3 0 3 3z" fill="#5bb450" ${O2}/>`, T_LAUK = `<ellipse cx="46" cy="34" rx="8" ry="3.5" fill="#c9782c" ${O2}/>`, T_BUAH = `<path d="M39 48a7 5 0 0 1 14 0z" fill="#f2cf3c" ${O2}/>`;
-SV.omprengPenuh = TRAY(`<path d="M3 52c0-26 8-46 16.5-46S36 26 36 52z" fill="#fff" ${O}/><path d="M2 56c2-4 6-4 8 0M30 57c2-4 6-4 8 0" fill="#fff" ${O2}/><path d="M14 30h3M22 24h3M24 36h3M12 42h3" stroke="#d8d2c4" stroke-width="2.5"/><path d="M35 27c0-9 5-12 11-12s11 3 11 12z" fill="#5bb450" ${O2}/><ellipse cx="46" cy="33" rx="10" ry="5" fill="#c9782c" ${O2}/>` + T_BUAH);
-SV.omprengPas = TRAY(`<path d="M12 47c0-6 3-9 7.5-9S27 41 27 47z" fill="#fff" ${O2}/>` + T_SAYUR + T_LAUK + T_BUAH);
+const GR = pts => pts.map(([x,y,r]) => `<ellipse cx="${x}" cy="${y}" rx="1.6" ry=".9" transform="rotate(${r} ${x} ${y})" fill="#d9d2c0"/>`).join('');
+SV.omprengPenuh = TRAY(`<path d="M5 51C3 40 6 31 10 29C9 21 15 15 20 17C23 9 31 10 32 17C37 19 39 28 36 34C39 40 38 47 35 51Z" fill="#fff" ${O2}/>` + GR([[12,34,20],[18,26,-30],[25,22,10],[28,30,40],[16,42,-10],[24,38,25],[31,42,-35],[10,45,15],[22,47,0],[30,25,-15]]) + `<g fill="#fff" stroke="#2b1d14" stroke-width="1.2"><ellipse cx="6" cy="58" rx="2.8" ry="1.6" transform="rotate(-20 6 58)"/><ellipse cx="13" cy="60" rx="2.8" ry="1.6" transform="rotate(15 13 60)"/><ellipse cx="33" cy="58.5" rx="2.8" ry="1.6" transform="rotate(-10 33 58.5)"/></g><path d="M34 27c0-8 4-12 8-10 2-5 9-5 11 0 5-1 7 4 6 10z" fill="#5bb450" ${O2}/><path d="M40 22l3 3M49 20l2 4" stroke="#3f8a37" stroke-width="2" stroke-linecap="round"/><ellipse cx="44" cy="35" rx="9" ry="4.5" fill="#c9782c" ${O2}/><ellipse cx="50" cy="31.5" rx="8" ry="4" fill="#d98a3a" ${O2}/><path d="M37 50c0-8 5-10 9-9 4-3 10 0 11 9z" fill="#f2cf3c" ${O2}/>`);
+SV.omprengPas = TRAY(`<path d="M9.5 49C9 41 11 36 14 35C15 30 21 29 23 32C27 30 30 34 29.5 39C31 42 31 46 29.5 49Z" fill="#fff" ${O2}/>` + GR([[14,42,20],[19,36,-25],[25,38,15],[18,46,0],[24,45,-30],[13,47,10],[26,43,-15]]) + T_SAYUR + T_LAUK + T_BUAH);
 SV.omprengSisa = TRAY(`<circle cx="13" cy="44" r="3" fill="#fff" ${O2}/><circle cx="22" cy="40" r="2.6" fill="#fff" ${O2}/><circle cx="26" cy="46" r="2.4" fill="#fff" ${O2}/><path d="M40 24c2-3 4-3 6 0z" fill="#5bb450" ${O2}/><path d="M42 36l6-3" stroke="#f4ecd8" stroke-width="3" stroke-linecap="round"/><path d="M41 47c2-2 5-2 7 0" stroke="#f2cf3c" stroke-width="3" fill="none"/>`);
 SV.omprengBersih = TRAY(`<path d="M12 24l3 6M40 21l2 4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M52 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd23f" ${O2}/>`);
+SV.bakteri = `<path d="M50 40c4 2 6 6 10 5M46 46c2 4 1 9 5 11M14 24c-4-2-6-6-10-5M18 18c-2-4-1-9-5-11" stroke="#2b1d14" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="9" y="17" width="46" height="30" rx="15" transform="rotate(25 32 32)" fill="#7bd46a" ${O}/><circle cx="22" cy="26" r="2.6" fill="#4fa83f"/><circle cx="41" cy="41" r="3" fill="#4fa83f"/><circle cx="36" cy="22" r="2" fill="#4fa83f"/><circle cx="27" cy="31" r="2.6" fill="#2b1d14"/><circle cx="36" cy="35" r="2.6" fill="#2b1d14"/><circle cx="27.8" cy="30.2" r=".9" fill="#fff"/><circle cx="36.8" cy="34.2" r=".9" fill="#fff"/><path d="M27 38c2 3 5 4 7 3" stroke="#2b1d14" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+SV.jamur = `<path d="M32 58V34M32 44c-6-2-10-6-12-12M32 40c6-2 10-7 13-13M32 50c-8 0-14-4-18-8M32 50c7 0 13-3 17-9" stroke="#efe9dc" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32 58V34M32 44c-6-2-10-6-12-12M32 40c6-2 10-7 13-13M32 50c-8 0-14-4-18-8M32 50c7 0 13-3 17-9" stroke="#2b1d14" stroke-width="1" fill="none" stroke-linecap="round" opacity=".5"/><circle cx="32" cy="28" r="7" fill="#fff" ${O2}/><circle cx="19" cy="27" r="5.5" fill="#f2f0e6" ${O2}/><circle cx="46" cy="23" r="6" fill="#fff" ${O2}/><circle cx="12" cy="39" r="4.5" fill="#f2f0e6" ${O2}/><circle cx="51" cy="38" r="5" fill="#fff" ${O2}/><g fill="#a89f8a"><circle cx="30" cy="26" r="1.2"/><circle cx="34" cy="30" r="1.2"/><circle cx="45" cy="21" r="1.1"/><circle cx="48" cy="25" r="1"/><circle cx="18" cy="26" r="1"/><circle cx="50" cy="37" r="1"/></g><ellipse cx="32" cy="59" rx="14" ry="3" fill="#8a5a2b" ${O2}/>`;
 SV.rotiBungkus = `<path d="M6 22H58L54 26L58 30L54 34L58 38L54 42L58 46L54 50H10L6 46L10 42L6 38L10 34L6 30L10 26Z" fill="#d7ecf8" ${O}/><path d="M14 46V35c0-6 8-9 18-9s18 3 18 9v11z" fill="#e3a257" ${O2}/><rect x="22" y="33" width="20" height="8" rx="2" fill="#e0453a" ${O2}/><path d="M13 26h38" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
 SV.rotiGigit = `<path d="M10 50V32c0-10 10-15 22-15 9 0 14 2 18 6Q46 28 53 31Q49 36 55 40V50z" fill="#e3a257" ${O}/><path d="M18 32v13M28 28v17M38 28v17" stroke="#b97a3a" stroke-width="3" stroke-linecap="round"/><circle cx="58" cy="46" r="1.8" fill="#e3a257" ${O2}/><circle cx="57" cy="53" r="1.5" fill="#e3a257" ${O2}/>`;
 SV.wortel = `<path d="M16 52L42 20c4-4 9 0 6 5L21 56c-3 2-7-1-5-4z" fill="#f08a24" ${O}/><path d="M45 20c-3-8 1-13 5-14-1 5 1 8 5 8-3 3-6 5-10 6z" fill="#5bb450" ${O2}/><path d="M27 41l4 3M33 33l4 3M22 48l3 2" stroke="#b85e10" stroke-width="2"/>`;
@@ -969,7 +1006,7 @@ const Q = [
    ok:'Tepat! Sisa nasi yang dibiarkan akan membusuk dan berbau. Baunya mengundang lalat pembawa kuman. Jadi buang sisa makanan ke tong organik hari itu juga.', no:'Disembunyikan tidak membuat nasi bersih. Sisa makanan yang dibiarkan akan membusuk, berbau, dan mengundang lalat pembawa kuman. Buang ke tong organik hari itu juga, ya.'},
   {who:'bayu', tipe:'sikap', ff:'Membeli dan mengambil makanan secukupnya adalah cara paling mudah untuk mencegah sampah makanan.', ffi:'ffBumi', q:'Bayu membeli empat jajanan baru karena kemasannya lucu, padahal ompreng MBG-nya belum habis. Mengapa ini bisa menimbulkan sampah makanan?', o:[{t:'Karena Bayu membeli lebih banyak dari yang bisa ia habiskan', i:'jajan'},{t:'Karena jajanan berkemasan lucu selalu cepat basi', i:'roti'}], a:0,
    ok:'Tepat! Bayu membeli lebih banyak dari yang bisa ia habiskan, jadi sebagian makanan akan tersisa dan terbuang. Habiskan dulu makananmu, lalu jajan secukupnya.', no:'Kemasan lucu tidak membuat jajanan cepat basi. Masalahnya, Bayu membeli lebih banyak dari yang bisa ia habiskan, jadi sebagian akan terbuang. Jajan secukupnya mencegah sampah makanan.'},
-  {who:'yati', tipe:'sikap', item:'komposter', ff:'Yang mengurai sisa sayur dan kulit buah di komposter adalah bakteri dan jamur. Mereka sangat kecil, tidak terlihat oleh mata!', ffi:'ffRak', q:'Bu Yati punya dua ember sisa dapur kantin. Ember mana yang sebaiknya dibawa ke komposter sekolah?', o:[{t:'Ember berisi duri ikan, tulang ayam, dan potongan daging', i:'tulang'},{t:'Ember berisi kulit semangka, batang kangkung, dan kulit wortel', i:'sayur'}], a:1,
+  {who:'yati', tipe:'sikap', item:'komposter', ff:'Yang mengurai sisa sayur dan kulit buah di komposter adalah bakteri dan jamur. Mereka sangat kecil, tidak terlihat oleh mata!', ffi:'bakteri', q:'Bu Yati punya dua ember sisa dapur kantin. Ember mana yang sebaiknya dibawa ke komposter sekolah?', o:[{t:'Ember berisi duri ikan, tulang ayam, dan potongan daging', i:'tulang'},{t:'Ember berisi kulit semangka, batang kangkung, dan kulit wortel', i:'sayur'}], a:1,
    ok:'Tepat! Sisa sayur dan kulit buah mudah diurai, jadi cocok untuk komposter sederhana. Tulang, duri ikan, dan daging lama terurai dan mengundang hewan.', no:'Tulang, duri ikan, dan daging memang sampah makanan, tapi lama terurai dan mengundang hewan. Untuk komposter sederhana, pilih sisa sayur dan kulit buah yang mudah diurai.'},
   {who:'dika', tipe:'sikap', item:'kulit', ff:'Potongan kecil punya permukaan lebih luas, jadi bakteri dan jamur lebih mudah mengurainya.', ffi:'ffBuah', q:'Dika memasukkan satu kulit pisang utuh dan satu kulit pisang yang sudah dipotong kecil-kecil ke komposter. Mana yang lebih dulu menjadi kompos, dan mengapa?', o:[{t:'Kulit pisang utuh, karena ukurannya lebih besar', i:'kulit'},{t:'Potongan kecil, karena lebih mudah diurai bakteri dan jamur', i:'kulitPotong'}], a:1,
    ok:'Tepat! Potongan kecil lebih cepat diurai bakteri dan jamur, jadi lebih dulu menjadi kompos. Karena itu bahan kompos dipotong kecil dulu.', no:'Ukuran besar justru lebih lama terurai. Potongan kecil lebih cepat diurai bakteri dan jamur, jadi lebih dulu menjadi kompos. Karena itu bahan dipotong kecil dulu.'},
@@ -986,7 +1023,7 @@ function funfact(i){
   return new Promise(res => {
     const b = $('#ffcard'), bt = $('#ffnext'), t0 = pnow(), ms = 6000; b.hidden = false; document.body.classList.add('indlg');
     $('#ffi').src = svgURL(q.ffi || 'sampah'); $('#ffj').textContent = FFJ[i]; $('#fft').textContent = q.ff;
-    bt.disabled = true; bt.textContent = 'Baca dulu...'; jingle([880,1175,1568], 80);
+    bt.disabled = true; bt.textContent = 'Baca dulu...'; jingle([880,1175,1568], 80); requestAnimationFrame(fitFF);
     const bar = $('#ffbar'); bar.style.transition = 'none'; bar.style.width = '0'; void bar.offsetWidth; bar.style.transition = `width ${ms}ms linear`; bar.style.width = '100%';
     setTimeout(() => { bt.disabled = false; bt.textContent = 'Lanjutkan'; nextKey = () => bt.click(); }, ms);
     bt.onclick = () => { if (bt.disabled) return; nextKey = null; b.hidden = true; const d = +(pnow() - t0).toFixed(1);
@@ -1060,7 +1097,7 @@ function starFly(n){
 const DND_APEL = [['nasi','Nasi sisa','O','sampah makanan, termasuk organik.'],['kulit','Kulit pisang','O','sampah makanan, termasuk organik.'],['daun','Daun kering','O','organik, tapi BUKAN sampah makanan karena daun bukan makanan.'],['botol','Botol plastik','A','anorganik, sulit terurai.'],['jeruk','Kulit jeruk','O','sampah makanan, termasuk organik.'],['sedotan','Sedotan plastik','A','anorganik, sulit terurai.'],['tulang','Tulang ayam','O','sampah makanan, termasuk organik.'],['kaleng','Kaleng minuman','A','anorganik, sulit terurai.']];
 const DND_TUT = [['kulit','Kulit pisang','O','organik.'],['botol','Botol plastik','A','anorganik.']];
 function dndHTML(L){
-  return `<div class="dnd"><div class="dbin" data-b="O">${ico('binO','lg')}<b>Organik</b></div><div class="ditems">${L.map(([k,l,b,inf], i) => `<figure class="dit" data-k="${k}" data-b="${b}" data-info="${inf}" style="animation-delay:${.08*i}s">${ico(k)}<figcaption>${l}</figcaption></figure>`).join('')}</div><div class="dbin" data-b="A">${ico('binA','lg')}<b>Anorganik</b></div><p class="dinfo">Sentuh, tahan, lalu geser sampah ke tempat sampah yang tepat.</p></div>`;
+  return `<div class="dnd"><div class="dbin" data-b="O">${ico('binO','lg')}<b>Organik</b></div><div class="ditems">${L.map(([k,l,b,inf], i) => `<figure class="dit" data-k="${k}" data-b="${b}" data-info="${inf}" style="animation-delay:${.08*i}s">${ico(k)}<figcaption>${l}</figcaption></figure>`).join('')}</div><div class="dbin" data-b="A">${ico('binA','lg')}<b>Anorganik</b></div><p class="dinfo">Tahan sampah, geser ke tempat sampah. Bisa juga: ketuk sampah, lalu ketuk tempat sampahnya.</p></div>`;
 }
 let DD = null;
 function dndDemo(root){   // animasi tangan: menunjukkan cara drag and drop sampai siswa mencoba sendiri
@@ -1103,9 +1140,10 @@ function dndDrop(f, bin, from){
   }
 }
 addEventListener('pointermove', e => { if (!DD || !DD.drag) return; const d = DD.drag; d.g.style.left = (e.clientX - d.dx) + 'px'; d.g.style.top = (e.clientY - d.dy) + 'px';
-  const el = document.elementFromPoint(e.clientX, e.clientY); DD.root.querySelectorAll('.dbin').forEach(b => b.classList.toggle('hov', !!el && b.contains(el))); });
+  const hb = binAt(e.clientX, e.clientY, DD.root); DD.root.querySelectorAll('.dbin').forEach(b => b.classList.toggle('hov', b === hb)); });
+const binAt = (x, y, root) => { let best = null, bd = 1e9; root.querySelectorAll('.dbin').forEach(b => { const r = b.getBoundingClientRect(), dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom), d = Math.hypot(dx, dy); if (d < bd){ bd = d; best = b; } }); return bd <= 60 ? best : null; };   // area jatuh dilonggarkan 60 px di sekitar tong
 const dndUp = e => { if (!DD || !DD.drag) return; const d = DD.drag; DD.drag = null; d.f.classList.remove('lift'); DD.root.querySelectorAll('.dbin').forEach(b => b.classList.remove('hov'));
-  d.g.style.visibility = 'hidden'; const el = document.elementFromPoint(e.clientX, e.clientY), bin = el && el.closest('.dbin');
+  d.g.style.visibility = 'hidden'; const gr = d.g.getBoundingClientRect(), bin = e.type === 'pointercancel' ? null : (binAt(e.clientX, e.clientY, DD.root) || binAt(gr.left + gr.width/2, gr.top + gr.height/2, DD.root));
   if (bin && DD.root.contains(bin)){ d.g.style.visibility = ''; d.g.className = 'dit'; d.g.style.position = 'fixed'; d.g.style.margin = 0; dndDrop(d.f, bin, d.g); }
   d.g.remove(); };
 addEventListener('pointerup', dndUp); addEventListener('pointercancel', dndUp);
@@ -1184,7 +1222,7 @@ const MATERI_KOMPOS = [
 ];
 const MATERI_HASIL = [
   {j:'Siapa yang mengurai?', t:'Di dalam komposter ada makhluk hidup yang sangat kecil, yaitu bakteri dan jamur. Merekalah yang mengurai sisa sayur dan kulit buah sedikit demi sedikit.',
-   b:() => `<div class="kdiag"><div class="micro"><img class="ico kbin" src="${svgURL('komposter')}" alt="">${Array.from({length:8}, (_, i) => `<i class="mb ${i % 2 ? 'jm' : 'bk'}" style="left:${18 + (i*37) % 64}%;top:${30 + (i*23) % 50}%;animation-delay:${i*.2}s"></i>`).join('')}</div><ul class="klab"><li><i class="mb bk st"></i><span><b>Bakteri</b>: sangat kecil, tak terlihat mata</span></li><li><i class="mb jm st"></i><span><b>Jamur</b>: ikut mengurai bahan</span></li><li>${ico('ffKompos')}<span>Sedikit demi sedikit jadi <b>kompos</b></span></li></ul></div>`,
+   b:() => `<div class="kdiag"><div class="micro"><img class="ico kbin" src="${svgURL('komposter')}" alt="">${Array.from({length:6}, (_, i) => `<img class="mb2" src="${svgURL(i % 2 ? 'jamur' : 'bakteri')}" alt="" style="left:${8 + (i*37) % 64}%;top:${22 + (i*23) % 50}%;animation-delay:${i*.3}s">`).join('')}</div><ul class="klab"><li>${ico('bakteri')}<span><b>Bakteri</b>: sangat kecil, tak terlihat mata</span></li><li>${ico('jamur')}<span><b>Jamur</b>: ikut mengurai bahan</span></li><li>${ico('ffKompos')}<span>Sedikit demi sedikit jadi <b>kompos</b></span></li></ul></div>`,
    ing:'Bakteri dan jamur mengurai bahan. Prosesnya butuh beberapa minggu.'},
   {j:'Ciri kompos matang', t:'Kompos matang berwarna cokelat kehitaman, gembur, dan berbau seperti tanah. Kalau masih bau busuk, sangat basah, atau ada potongan sayur, berarti belum matang. Ketuk kartunya!',
    b:() => `<div class="mg">${tcard('nasiBusuk','Bau busuk, sangat basah',0,0)}${tcard('ffKompos','Cokelat kehitaman, gembur, bau tanah',1,.15)}${tcard('wortel','Masih ada potongan sayur',0,.3)}</div>`,
@@ -1215,15 +1253,19 @@ function ksInit(root, tag, done){   // siswa mengetuk langkah sesuai urutan; tia
 // kecilkan kartu materi seperlunya supaya seluruh isi (teks utuh, papan, tombol) muat tanpa digulir
 function fitMat(full){
   const box = $('#materi'), c = box.querySelector('.mcard'), el = $('#mtext'), keep = el.textContent;
+  if (full != null) fitMat.full = full; else full = fitMat.full;
   if (full != null) el.textContent = full;
-  fitZoom(box, c, .96);
+  fitZoom(box, c, .97, BIGZ());
   if (full != null) el.textContent = keep;
 }
 window.fitMat = () => fitMat();
+// layar HP pendek: panel materi & kartu pengetahuan tidak ikut dikecilkan --k, tapi diperbesar sampai pas layar
+const BIGZ = () => innerHeight <= 460 ? 1.35 : 1;
+window.fitFF = () => { const b = $('#ffcard'); if (!b.hidden) fitZoom(b, b.querySelector('.ffc'), .97, BIGZ()); };
 // cari skala terbesar (0,6 sampai 1) yang membuat isi muat tanpa digulir
-function fitZoom(box, c, safe = 1){ const fits = () => box.scrollHeight <= box.clientHeight + 1; c.style.zoom = 1; if (fits()) return 1;
-  let lo = .6, hi = 1; for (let n = 0; n < 7; n++){ const m = (lo + hi) / 2; c.style.zoom = m; if (fits()) lo = m; else hi = m; }
-  lo = Math.max(.6, lo * safe); c.style.zoom = lo; return lo; }
+function fitZoom(box, c, safe = 1, max = 1){ const fits = () => box.scrollHeight <= box.clientHeight + 1 && box.scrollWidth <= box.clientWidth + 1; c.style.zoom = max; if (fits()) return max;
+  let lo = .5, hi = max; for (let n = 0; n < 8; n++){ const m = (lo + hi) / 2; c.style.zoom = m; if (fits()) lo = m; else hi = m; }
+  lo = Math.max(.5, lo * safe); c.style.zoom = lo; return lo; }
 function fitEnd(){ const box = $('#end'); fitZoom(box, box.querySelector('.card')); }
 function materi(LIST = MATERI, who = 'saruwi', tag = 'Apel pagi · Materi dari Kepala Sekolah', role = 'Kepala Sekolah'){
   const MATERI = LIST;
@@ -1234,7 +1276,7 @@ function materi(LIST = MATERI, who = 'saruwi', tag = 'Apel pagi · Materi dari K
     const show = () => {
       const m = MATERI[i];
       $('#mdots').innerHTML = MATERI.map((_, k) => `<span class="${k < i ? 'd' : k === i ? 'c' : ''}"></span>`).join('');
-      $('#mjudul').textContent = m.j; $('#mboard').innerHTML = m.b(); if (m.tapAll){ tapGuide(); setTimeout(tapGuide, 700); } $('#ming').textContent = m.ing; show.t0 = pnow(); show.dd = !m.drag && !m.tapAll && !m.ks;
+      $('#materi').classList.toggle('mwide', !!m.drag); $('#mjudul').textContent = m.j; $('#mboard').innerHTML = m.b(); if (m.tapAll){ tapGuide(); setTimeout(tapGuide, 700); } $('#ming').textContent = m.ing; show.t0 = pnow(); show.dd = !m.drag && !m.tapAll && !m.ks;
       if (m.ks) ksInit($('#mboard').querySelector('.ks'), tag, () => { show.dd = true; if (show.open) show.open(); });
       if (m.drag) dndInit($('#mboard').querySelector('.dnd'), m.drag, () => { show.dd = true; if (show.open) show.open(); });
       $('#ming').classList.remove('show'); if (m.tap) $('#ming').classList.add('show');
@@ -1242,7 +1284,7 @@ function materi(LIST = MATERI, who = 'saruwi', tag = 'Apel pagi · Materi dari K
       const el = $('#mtext'); let c = 0; clearInterval(ty);
       const ms = tts ? Math.max(3000, m.t.length * 68) : (m.intro ? 8000 : Math.round(Math.min(14000, Math.max(7000, m.t.length * 1000 / 14))));   // waktu baca mengikuti panjang teks: ±14 huruf/detik, 7-14 dtk   // pembuka 10 dtk, materi 15 dtk, materi panjang 20 dtk   // perkiraan lama guru berbicara
       const per = m.t.length / (ms / 40);
-      el.textContent = ''; ty = setInterval(() => { c += 1; el.textContent = m.t.slice(0, c); if (c >= m.t.length){ clearInterval(ty); $('#ming').classList.add('show'); } }, 28);   // efek ketik ±35 huruf/detik
+      el.textContent = ''; ty = setInterval(() => { c += 1; el.textContent = m.t.slice(0, c); if (c >= m.t.length){ clearInterval(ty); $('#ming').classList.add('show'); fitMat(); } }, 28);   // efek ketik ±35 huruf/detik
       const bt = $('#mnext'); bt.disabled = true; bt.textContent = m.last ? (who === 'agus' ? 'Siap, Pak!' : 'Siap, Bu!') : 'Lanjut';
       let spoke = !tts, timed = false; const open = () => { if (tts && spoke && !timed){ clearTimeout(show.t); clearInterval(ty); el.textContent = m.t; $('#ming').classList.add('show'); timed = true; } if (!spoke || !timed) return; if (!show.dd){ $('#mhint').textContent = m.drag ? 'Pilah semua sampahnya dulu, ya!' : m.ks ? 'Ketuk semua langkahnya dulu, ya!' : 'Ketuk semua kartunya dulu, ya!'; return; } bt.disabled = false; $('#mhint').textContent = 'Sudah paham? Lanjut!'; nextKey = () => bt.click(); jingle([784,988]); };
       show.open = open; speak(m.t, () => { spoke = true; open(); });
@@ -1646,7 +1688,7 @@ async function apel(){
 // ---------- kamera & gambar ----------
 let cam = {x:0, y:0}, S = 1, VW = 0, VH = 0, ZF = 1;
 function resize(){
-  const d = Math.min(devicePixelRatio || 1, 2), w = window.visualViewport ? visualViewport.width : innerWidth, h = window.visualViewport ? visualViewport.height : innerHeight;
+  const d = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
   cv.width = Math.round(w*d); cv.height = Math.round(h*d);
   S = Math.min(cv.width/1250, cv.height/830); { const k = Math.round(S*3); if (k >= 1 && Math.abs(k/3 - S)/S < .16) S = k/3; }   // 1 piksel gambar = bilangan bulat piksel layar, agar tidak pecah
   VW = cv.width/(S*ZF); VH = cv.height/(S*ZF);
@@ -2132,7 +2174,32 @@ function pinOf(s){
 const KAT = ['C2','C1','C2','C2','C2','C2','C2','C2','C2','C2'];   // C1-C2 saja; memilah berdasarkan ciri = C2 (brief finalisasi 2026-12-16)
 const GOODMIN = 7;
 const now = () => { const d = new Date(), p = n => String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
-function logs(){ try { return JSON.parse(localStorage.getItem('ww_logs') || '[]'); } catch(e){ return []; } }
+// ---------- log terpusat: dikirim ke Google Sheet, tidak disimpan permanen di HP ----------
+const LOG_URL = 'https://script.google.com/macros/s/AKfycbwtqiSRsgoXAMEnYyuOwjKlJ2-LFrrTV2e_VHuXJE8lZN8nuThKwZHCNxwaW7dVsms_Vw/exec';   // URL web app Google Apps Script (ganti di sini kalau berubah)
+const SHEET = 'Adventure', OBX = 'ww_outbox_' + SHEET, MEM = [];   // MEM = log sesi ini (hanya di memori)
+try { localStorage.removeItem('ww_logs'); } catch(e){}   // log lama di perangkat dihapus
+const obx = () => { try { return JSON.parse(localStorage.getItem(OBX) || '[]'); } catch(e){ return []; } };
+const obxSet = a => { try { a.length ? localStorage.setItem(OBX, JSON.stringify(a)) : localStorage.removeItem(OBX); } catch(e){} };   // antrean sementara: dihapus begitu terkirim
+let sending = false, retryT = 0;
+function flushSheet(){
+  const a = obx().slice(0, 20); if (!a.length || !LOG_URL) return; const body = JSON.stringify(a);
+  if (document.visibilityState === 'hidden' && navigator.sendBeacon){ if (navigator.sendBeacon(LOG_URL, new Blob([body], {type:'text/plain;charset=utf-8'}))) obxSet(obx().slice(a.length)); return; }
+  if (sending) return; sending = true;
+  fetch(LOG_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body})
+    .then(() => obxSet(obx().slice(a.length))).catch(() => {})
+    .finally(() => { sending = false; clearTimeout(retryT); if (obx().length) retryT = setTimeout(flushSheet, navigator.onLine === false ? 15000 : 1500); });
+}
+const kirimSheet = rows => { obxSet(obx().concat(rows)); flushSheet(); };
+addEventListener('online', flushSheet); setTimeout(flushSheet, 3000);   // sisa antrean (mis. saat sinyal putus) dikirim ulang otomatis
+function sheetSync(L, status){
+  const rows = csv(Object.assign([L], {raw:true})), H = rows[0];
+  const obj = (r, jenis) => { const o = {sheet:SHEET, jenis_baris:jenis, waktu_kirim:now()}; H.forEach((h, j) => o[h] = r[j] === undefined || r[j] === null ? '' : r[j]); return o; };
+  G.sheetQ = G.sheetQ || {};
+  if (status === 'Berjalan'){ const out = []; rows.slice(1).forEach((r, i) => { if (G.ans[i] && !G.sheetQ[i]){ G.sheetQ[i] = 1; out.push(obj(r, 'per_tantangan')); } }); if (out.length) kirimSheet(out); }
+  else if (G.sheetFinal !== status){ G.sheetFinal = status; kirimSheet(rows.slice(1).map(r => obj(r, 'akhir'))); }
+}
+function logs(){ return MEM; }
+window.WWlogs = () => MEM;   // hook uji otomatis
 function saveLog(status){
   if (!G.mulai) return null;
   const benar = G.ans.filter(a => a && a.benar).length;
@@ -2141,7 +2208,7 @@ function saveLog(status){
     status, terjawab:G.ans.filter(Boolean).length, benar, bintang:nilai(), ending: status === 'Selesai' ? (benar >= GOODMIN ? 'Good: Sekolah Kembali Berseri' : 'Bad: Perjuangan Belum Selesai') : '-',
     pin: status === 'Selesai' ? pinOf(nilai()).j : '-', kompos_salah: G.kompos ? G.kompos.salah : '', kompos_ulang: G.kompos ? G.kompos.ulang : '', kompos_detik: G.kompos ? G.kompos.detik : '',
     soal: Q.map((q, i) => { const a = G.ans[i]; return {no:i+1, id:AID(i), misi:QMISI[i], cabang:a ? (a.benar ? 'Tepat' : 'Perlu diperbaiki') : '', percobaan:a ? 1 : 0, fbdur:a && a.fbdur !== undefined ? a.fbdur : '', funfact:FFJ[i], ffdur:a && a.ffdur !== undefined ? a.ffdur : '', kat:KAT[i], tipe:q.tipe, topik:QTOPIK[i], pilih:a ? a.pilih : '', jawaban:a ? a.teks : '', benar:a ? (a.benar ? 1 : 0) : '', bintang:a ? a.bintang : '', mulai:a ? +a.mulai.toFixed(1) : '', durasi:a ? +a.dur.toFixed(1) : '', sisa:a ? a.sisa : '', status_jawaban: !a ? 'Belum dikerjakan' : a.teks === 'Waktu habis' ? 'Waktu habis' : a.benar ? 'Benar' : 'Salah'}; })};
-  const all = logs().filter(x => !x.sid || x.sid !== L.sid); all.push(L); try { localStorage.setItem('ww_logs', JSON.stringify(all)); } catch(e){}   // satu sesi = satu baris, diperbarui (tidak terduplikasi)
+  const i0 = MEM.findIndex(x => x.sid === L.sid); if (i0 >= 0) MEM[i0] = L; else MEM.push(L); try { sheetSync(L, status); } catch(e){}   // satu sesi = satu baris, diperbarui (tidak terduplikasi)
   return L;
 }
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2153,6 +2220,7 @@ function csv(list){
   list.forEach(L => L.soal.forEach(s => rows.push([v(L.sid),v(L.jenis_game) || 'Adventure (Waste Warrior)',v(L.kode),v(L.karakter) || v(L.jk),v(L.rumah),L.kelas,L.mulai,L.selesai,L.status,v(L.tutorial),L.durasi,v(L.jelajah),v(L.misi_selesai),M(L,0,'masuk'),M(L,0,'keluar'),M(L,1,'masuk'),M(L,1,'keluar'),M(L,2,'masuk'),M(L,2,'keluar'),v(L.poin),L.bintang,L.benar,L.terjawab - L.benar,L.ending,L.pin,
     L.dialog ? L.dialog.n : '',L.dialog ? +L.dialog.dur.toFixed(1) : '',L.dialog ? L.dialog.cepat : '',v(L.materi_detik),v(L.funfact_dibuka),L.dnd ? L.dnd.coba : '',L.dnd ? L.dnd.salah : '',v(L.kompos_salah),v(L.kompos_detik),(L.refleksi || []).join(' | '),
     v(s.id) || 'A' + String(s.no).padStart(2,'0'),v(s.misi),s.kat,v(s.tipe),s.topik,s.pilih,s.jawaban,s.benar,s.bintang,v(s.cabang),v(s.percobaan),s.mulai,s.durasi,v(s.sisa),v(s.fbdur),v(s.funfact),v(s.ffdur),v(s.status_jawaban),v(L.total_nyata)])));
+  if (list.raw) return rows;
   return rows.map(r => r.map(q).join(',')).join('\n');
 }
 const tanpaNama = L => { const c = Object.assign({}, L); delete c.nama; return c; };   // ekspor tanpa nama anak
@@ -2202,7 +2270,7 @@ $('#dlcsv').onclick = () => unduhCSV(logs());
 $('#dljson').onclick = () => unduhJSON(logs());
 function showLog(){
   const all = logs(); $('#logbox').hidden = false;
-  $('#logsum').textContent = all.length ? all.length + ' sesi tercatat di perangkat ini.' : 'Belum ada sesi yang tercatat di perangkat ini.';
+  $('#logsum').textContent = (all.length ? all.length + ' sesi dimainkan sejak halaman dibuka.' : 'Belum ada sesi sejak halaman dibuka.') + ' Log dikirim ke Google Sheet' + (obx().length ? ', ' + obx().length + ' baris menunggu sinyal.' : ', semua sudah terkirim.');
   $('#logt').innerHTML = all.slice().reverse().map(L => `<tr><td>${esc(L.kode || '')}</td><td>${esc(L.nama)}</td><td>${esc(L.kelas)}</td><td>${esc(L.mulai)}</td><td>${esc(L.status)}</td><td>${L.terjawab}/${L.soal.length}</td><td>${L.benar}</td><td>${L.bintang}</td><td>${fmt(L.durasi)}</td><td>${esc(L.ending)}</td><td>${esc(L.pin)}</td><td>${L.soal.map(s => s.pilih ? `${s.no}:${s.pilih}${s.benar ? '✓' : '✗'} ${s.durasi}s` : '').filter(Boolean).join(' · ')}</td></tr>`).join('');
 }
 $('#blog').onclick = showLog;
@@ -2218,7 +2286,7 @@ $('#binfo').onclick = () => { $('#info').hidden = false; };
 $('#infoclose').onclick = () => { $('#info').hidden = true; };
 // ---------- muat ----------
 // skala panel agar muat utuh di layar HP kecil (desain acuan 844 x 390, tanpa gulir)
-const fitUI = () => { const vv = window.visualViewport, k = Math.min(1, (vv ? vv.width : innerWidth) / 844, (vv ? vv.height : innerHeight) / 390); document.documentElement.style.setProperty('--k', k.toFixed(3)); };
+const fitUI = () => { const k = Math.min(1, innerWidth / 844, innerHeight / 390); document.documentElement.style.setProperty('--k', k.toFixed(3)); };
 addEventListener('resize', fitUI); fitUI();
 addEventListener('resize', resize); resize();
 let got = 0;
@@ -2233,11 +2301,32 @@ Promise.all(files.map(f => new Promise((res, rej) => {
 
 
 // p50: pas di area layar yang terlihat (iPhone Safari / Android), layar penuh bila didukung
-(function(){ const setVH = () => { const vv = window.visualViewport, h = vv ? vv.height : innerHeight, w = vv ? vv.width : innerWidth; document.documentElement.style.setProperty('--vh', h + 'px'); document.documentElement.style.setProperty('--vw', w + 'px'); };
+(function(){ const setVH = () => { const h = innerHeight, w = innerWidth; document.documentElement.style.setProperty('--vh', h + 'px'); document.documentElement.style.setProperty('--vw', w + 'px'); };
   setVH(); addEventListener('resize', setVH); addEventListener('orientationchange', () => setTimeout(() => { setVH(); dispatchEvent(new Event('resize')); }, 350));
   if (window.visualViewport) visualViewport.addEventListener('resize', () => { setVH(); if (typeof resize === 'function') resize(); if (typeof fitUI === 'function') fitUI(); });
   window.goFull = () => { try { const d = document.documentElement, rf = d.requestFullscreen || d.webkitRequestFullscreen; if (rf && !document.fullscreenElement && !navigator.standalone) { const p = rf.call(d, {navigationUI:'hide'}); if (p && p.then) p.then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch(e){} }).catch(() => {}); } } catch(e){} };
 })();
+
+// p51: tombol layar penuh. Android/Chrome: Fullscreen API. iPhone Safari (tidak mendukung): panduan Tambahkan ke Layar Utama.
+(function fsInit(){ if (!document.getElementById('fsbtn')) { addEventListener('DOMContentLoaded', fsInit); return; }
+  const d = document.documentElement, fsb = document.getElementById('fsbtn'), gd = document.getElementById('fsguide');
+  const standalone = () => navigator.standalone || matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: standalone)').matches;
+  const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement) || standalone();
+  const canAPI = () => !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) && (d.requestFullscreen || d.webkitRequestFullscreen));
+  window.layarPenuh = () => { if (isFull()) return; if (canAPI()){ if (window.goFull) goFull(); else (d.requestFullscreen || d.webkitRequestFullscreen).call(d); } else gd.hidden = false; };
+  fsb.onclick = e => { e.stopPropagation(); window.layarPenuh(); };
+  document.getElementById('fsok').onclick = e => { e.stopPropagation(); gd.hidden = true; };
+  const tick = () => { const show = !isFull() && (() => { const o = document.getElementById('opening'), f = document.getElementById('form'); return (o && !o.hidden) || (f && !f.hidden) || !document.getElementById('menu').hidden; })(); if (fsb.hidden === show) fsb.hidden = !show; };
+  setInterval(tick, 400); tick();
+})();
 </script>
+<button id="fsbtn" hidden>⛶ Layar penuh</button>
+<div id="fsguide" hidden><div class="fg"><h3>Main layar penuh di iPhone</h3>
+<ol><li><b>1</b><svg viewBox="0 0 48 48"><rect x="10" y="18" width="28" height="26" rx="4" fill="#fff" stroke="#2f80c8" stroke-width="3"/><path d="M24 30V4M16 12l8-8 8 8" fill="none" stroke="#2f80c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tekan tombol <u>Bagikan</u> di Safari</span></li>
+<li><b>2</b><svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="8" fill="#fff" stroke="#2b1d14" stroke-width="3"/><path d="M24 15v18M15 24h18" stroke="#2b1d14" stroke-width="3.5" stroke-linecap="round"/></svg><span>Pilih <u>Tambahkan ke Layar Utama</u>, lalu <u>Tambah</u></span></li>
+<li><b>3</b><svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="8" fill="#3f9a43" stroke="#2b1d14" stroke-width="3"/><path d="M16 28c0-8 8-12 16-12 0 8-6 14-16 12z" fill="#bfeaa8"/></svg><span>Buka game dari <u>ikon baru</u> di layar HP</span></li></ol>
+<p>Kalau dibuka dari ikon itu, bar Safari hilang dan game memenuhi layar. Tombol Bagikan ada di bar Safari (atas atau bawah layar).</p>
+<button id="fsok">Mengerti</button></div></div>
+<div id="rotate"><div><div class="rph"></div><b>Putar HP-mu</b>Mainkan dalam posisi mendatar (landscape) supaya semua terlihat.<br><small style="opacity:.8">Matikan kunci rotasi layar kalau HP tidak ikut berputar.</small></div></div>
 </body>
 </html>
