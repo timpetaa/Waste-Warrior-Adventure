@@ -480,7 +480,7 @@ summary{font-weight:800;cursor:pointer}
 
 /* v14: materi penuh layar, tulisan kiri, gambar kanan */
 @media (orientation:landscape){
-#materi{padding:6px;place-items:stretch;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#materi{padding:6px;place-items:stretch;overflow:hidden;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
 #materi .mcard{width:auto;max-width:none;height:100%;box-sizing:border-box;grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch}
 #materi .mbody,#materi .mmain{min-height:0}#materi .chalk{min-height:0;overflow:hidden}#materi .mspeech{min-height:0}
 #materi #mtext{font-size:15px;line-height:1.42;min-height:0}#materi #ming{font-size:14px;padding:4px 10px}#materi .mcard{padding:8px 12px;gap:6px}#materi .mside canvas{width:80px;height:80px}#materi .mbody{grid-template-columns:92px 1fr;gap:10px}
@@ -1023,7 +1023,8 @@ const JI = ['jeruk','sayurBungkus','nasiKantong','omprengPenuh','pisang','nasi',
 function funfact(i){
   const q = Q[i]; if (!q.ff) return Promise.resolve();
   return new Promise(res => {
-    const b = $('#ffcard'), bt = $('#ffnext'), t0 = pnow(), ms = 7000;   // user: 7 dtk b.hidden = false; document.body.classList.add('indlg');
+    const b = $('#ffcard'), bt = $('#ffnext'), t0 = pnow(), ms = 7000;   // user: 7 dtk
+    b.hidden = false; document.body.classList.add('indlg');
     $('#ffi').src = svgURL(q.ffi || 'sampah'); $('#ffj').textContent = FFJ[i]; $('#fft').textContent = q.ff;
     bt.disabled = true; bt.textContent = 'Baca dulu...'; jingle([880,1175,1568], 80);
     const bar = $('#ffbar'); bar.style.transition = 'none'; bar.style.width = '0'; void bar.offsetWidth; bar.style.transition = `width ${ms}ms linear`; bar.style.width = '100%';
@@ -1157,6 +1158,9 @@ const dndUp = e => { if (!DD || !DD.drag) return; const d = DD.drag; DD.drag = n
   if (bin && DD.root.contains(bin)){ d.g.style.visibility = ''; d.g.className = 'dit'; d.g.style.position = 'fixed'; d.g.style.margin = 0; dndDrop(d.f, bin, d.g); }
   d.g.remove(); };
 addEventListener('pointerup', dndUp); addEventListener('pointercancel', dndUp);
+// v19 (iPhone): selama menyeret, cegah Safari menggeser layar supaya seretan tidak terputus
+document.addEventListener('touchmove', e => { if (DD && DD.drag) e.preventDefault(); }, {passive:false});
+document.addEventListener('touchstart', e => { if (e.target.closest && e.target.closest('.dnd .dit')) e.preventDefault(); }, {passive:false});
 // ---------- materi apel (dengarkan dulu) ----------
 function tapGuide(){   // instruksi + tangan yang mengetuk kartu berikutnya, sampai semua kartu diketuk
   const b = $('#mboard'), all = b.querySelectorAll('figure.tap'); if (!all.length || !b.querySelector('figure.tap') ) return;
