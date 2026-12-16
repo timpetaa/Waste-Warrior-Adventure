@@ -484,7 +484,7 @@ summary{font-weight:800;cursor:pointer}
 #materi .mcard{width:auto;max-width:none;height:100%;box-sizing:border-box;grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch}
 #materi .mbody,#materi .mmain{min-height:0}#materi .chalk{min-height:0;overflow:hidden}#materi .mspeech{min-height:0}
 #materi #mtext{font-size:15px;line-height:1.42;min-height:0}#materi #ming{font-size:14px;padding:4px 10px}#materi .mcard{padding:8px 12px;gap:6px}#materi .mside canvas{width:80px;height:80px}#materi .mbody{grid-template-columns:92px 1fr;gap:10px}
-#materi .mbody{align-items:stretch}
+#materi .mbody{align-items:stretch}#materi .mside{align-self:start;align-content:start;justify-items:center;gap:3px;text-align:center}#materi .mside b{font-size:15px;line-height:1.15;margin-top:2px}#materi .mside small{display:inline-block;font-size:11.5px;line-height:1.2;color:#6b5a48;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:1px 8px;max-width:100%;box-sizing:border-box}#materi .mbody{grid-template-columns:100px 1fr!important}
 #materi .mmain{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);grid-template-rows:minmax(0,1fr) auto;gap:10px;align-items:stretch}
 #materi .mspeech{grid-column:1;grid-row:1;display:flex;align-items:center}
 #materi #ming{grid-column:1;grid-row:2;margin:0}
@@ -502,6 +502,7 @@ summary{font-weight:800;cursor:pointer}
 #end .ecol1 .pinw{justify-content:center}
 #end #rstars{font-size:14px}#end #rstars small{display:inline;margin-left:4px}
 .dghost .ghand{position:absolute;right:-6px;bottom:-16px;font-size:24px;line-height:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35));pointer-events:none}
+.dnd,.dnd .dit,.dnd .dbin{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#2b1d3a"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script></head>
@@ -1147,11 +1148,12 @@ function dndDrop(f, bin, from){
     info.textContent = 'Hmm, coba lagi. ' + nama + ' bukan ke sini.'; info.className = 'dinfo no';
   }
 }
-addEventListener('pointermove', e => { if (!DD || !DD.drag) return; const d = DD.drag; d.g.style.left = (e.clientX - d.dx) + 'px'; d.g.style.top = (e.clientY - d.dy) + 'px';
+addEventListener('pointermove', e => { if (!DD || !DD.drag) return; const d = DD.drag; d.lx = e.clientX; d.ly = e.clientY; d.g.style.left = (e.clientX - d.dx) + 'px'; d.g.style.top = (e.clientY - d.dy) + 'px';
   const hb = binAt(e.clientX, e.clientY, DD.root); DD.root.querySelectorAll('.dbin').forEach(b => b.classList.toggle('hov', b === hb)); });
-const binAt = (x, y, root) => { let best = null, bd = 1e9; root.querySelectorAll('.dbin').forEach(b => { const r = b.getBoundingClientRect(), dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom), d = Math.hypot(dx, dy); if (d < bd){ bd = d; best = b; } }); return bd <= 60 ? best : null; };   // area jatuh dilonggarkan 60 px di sekitar tong
+const binAt = (x, y, root) => { const hit = document.elementsFromPoint ? document.elementsFromPoint(x, y).map(el => el.closest && el.closest('.dbin')).find(b => b && root.contains(b)) : null; if (hit) return hit;   // v15: tong tepat di bawah jari
+  let best = null, bd = 1e9; root.querySelectorAll('.dbin').forEach(b => { const r = b.getBoundingClientRect(), dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom), d = Math.hypot(dx, dy); if (d < bd){ bd = d; best = b; } }); return bd <= 60 ? best : null; };   // area jatuh dilonggarkan 60 px di sekitar tong
 const dndUp = e => { if (!DD || !DD.drag) return; const d = DD.drag; DD.drag = null; d.f.classList.remove('lift'); DD.root.querySelectorAll('.dbin').forEach(b => b.classList.remove('hov'));
-  d.g.style.visibility = 'hidden'; const gr = d.g.getBoundingClientRect(), bin = e.type === 'pointercancel' ? null : (binAt(e.clientX, e.clientY, DD.root) || binAt(gr.left + gr.width/2, gr.top + gr.height/2, DD.root));
+  d.g.style.visibility = 'hidden'; const gr = d.g.getBoundingClientRect(), x = e.type === 'pointercancel' && d.lx != null ? d.lx : e.clientX, y = e.type === 'pointercancel' && d.ly != null ? d.ly : e.clientY, bin = binAt(x, y, DD.root) || binAt(gr.left + gr.width/2, gr.top + gr.height/2, DD.root);   // v15: di iPhone jari lepas bisa terbaca pointercancel, tetap pakai posisi terakhir
   if (bin && DD.root.contains(bin)){ d.g.style.visibility = ''; d.g.className = 'dit'; d.g.style.position = 'fixed'; d.g.style.margin = 0; dndDrop(d.f, bin, d.g); }
   d.g.remove(); };
 addEventListener('pointerup', dndUp); addEventListener('pointercancel', dndUp);
@@ -1292,7 +1294,7 @@ function materi(LIST = MATERI, who = 'saruwi', tag = 'Apel pagi · Materi dari K
       $('#ming').classList.remove('show'); if (m.tap) $('#ming').classList.add('show');
       fitMat(m.t);
       const el = $('#mtext'); let c = 0; clearInterval(ty);
-      const ms = 7000;   // user: materi 7 dtk   // waktu baca mengikuti panjang teks: ±14 huruf/detik, 7-14 dtk   // pembuka 10 dtk, materi 15 dtk, materi panjang 20 dtk   // perkiraan lama guru berbicara
+      const ms = 10000;   // user: materi 10 dtk   // waktu baca mengikuti panjang teks: ±14 huruf/detik, 7-14 dtk   // pembuka 10 dtk, materi 15 dtk, materi panjang 20 dtk   // perkiraan lama guru berbicara
       const per = m.t.length / (ms / 40);
       el.textContent = ''; ty = setInterval(() => { c += 1; el.textContent = m.t.slice(0, c); if (c >= m.t.length){ clearInterval(ty); $('#ming').classList.add('show'); fitMat(); } }, 28);   // efek ketik ±35 huruf/detik
       const bt = $('#mnext'); bt.disabled = true; bt.textContent = m.last ? (who === 'agus' ? 'Siap, Pak!' : 'Siap, Bu!') : 'Lanjut';
@@ -1498,7 +1500,7 @@ async function kelas(){            // adegan duduk, belajar, dan makan MBG di Ke
   G.makanB = [['murid1',155,290],['murid2',382,290],['murid3',432,290],['murid4',612,290],['murid5',841,290],['murid6',891,290],['murid3',155,361],['murid5',662,361],['murid2',841,361]];   // murid lain (tampak belakang) ikut makan   // teman sekelas lain ikut makan MBG
   await say(null, 'Kamu duduk di bangkumu. Sinta duduk di sebelahmu, Raka dan Naya juga sudah siap dengan ompreng mereka. Teman-teman sekelas yang lain ikut makan bersama.');
   await say('yolanda', 'Selamat siang, anak-anak! Sebelum kita makan MBG bersama, Ibu mau berbagi tips supaya tidak ada makanan yang terbuang. Perhatikan papan, ya!', 'senang');
-  closeDlg(); await materi(MATERI_KELAS, 'yolanda', 'Kelas ' + P.kelas + ' · Pelajaran dari Bu Yolanda', 'Bu Guru');
+  closeDlg(); await materi(MATERI_KELAS, 'yolanda', 'Kelas ' + P.kelas + ' · Pelajaran dari Bu Yolanda', 'Guru');
   await say('yolanda', 'Nah, selamat makan! Ibu keliling dulu, ya.', 'semangat');
   await say(null, 'Kamu membuka omprengmu: nasi, tumis sayur, lauk, dan pisang. Kamu makan dengan lahap.');
   closeDlg();
@@ -1632,26 +1634,13 @@ async function penutup(){
   if (good){
     await phase('Sekolah Kembali Berseri', 'Beberapa hari kemudian...');
     document.body.classList.add('cutscene'); G.cut = 'good'; G.phase = 'Hari baru'; G.items = []; await pindah('m1', 604, 440);
-    CUT.good.forEach(n => emo(n.id, 'senang', 99999)); jingle([523,659,784,1047,1319]);
-    await say('saruwi', 'Lihat, anak-anak! Berkat {n} dan kalian semua, sisa makanan di sekolah kita jauh berkurang.', 'senang');
-    await say('bayu', 'Sekarang aku selalu menghabiskan porsi MBG-ku dan jajan secukupnya. Omprengku selalu bersih!', 'senang');
-    await say('dika', 'Komposnya sudah jadi, Kak! Warnanya cokelat kehitaman dan baunya seperti tanah. Taman sekolah jadi subur!', 'senang');
-    await say('saruwi', 'Sekolah kita bersih, tidak bau, dan tidak ada lalat lagi. Terima kasih, Waste Warrior!', 'semangat');
+    await say('saruwi', 'Berkat {n} dan kalian semua, sisa makanan di sekolah berkurang dan sekolah jadi bersih. Terima kasih, Waste Warrior!', 'senang');   // v16: ending singkat
   } else {
     await phase('Perjuangan Belum Selesai', 'Beberapa hari kemudian...');
     document.body.classList.add('cutscene'); G.cut = 'bad'; G.phase = 'Hari baru'; G.items = [[300,330,'nasi'],[460,400,'roti'],[700,360,'kulit'],[820,410,'nasi'],[960,340,'omprengSisa']].map(([x,y,i]) => ({x, y, i}));
     await pindah('m4', 380, 400);
     music(false); sadTune(); for (const k in EMO) delete EMO[k];
-    const B = CUT.bad, tujuan = B.map(n => [n.x, n.y]);
-    B.forEach(n => { n.x += 260; n.y += 20; });            // tokoh datang dari kanan
-    toast('Beberapa hari kemudian... sisa makanan menumpuk lagi.', 'quest');
-    await Promise.all(B.map((n, k) => wait(k*350).then(() => walkNPC(n, tujuan[k][0], tujuan[k][1], 55))));
-    B.forEach(n => emo(n.id, 'kaget', 1200)); beep(200, .25); await wait(1100);
-    B.forEach(n => emo(n.id, 'sedih', 99999));
-    toast('Bau busuk tercium dan lalat beterbangan...', 'quest'); await wait(1700);
-    await walkNPC(CUT.bad[3], 470, 400, 45); emo('dika', 'sedih', 99999); await wait(500);   // Dika melihat tumpukan nasi
-    await walkNPC(CUT.bad[2], 600, 360, 45); await wait(600);
-    toast('Besok, ayo coba lagi dari piring kita sendiri.', 'quest'); await wait(1800);
+    toast('Sisa makanan menumpuk lagi dan mulai berbau. Besok, ayo coba lagi!', 'quest'); await wait(2800);   // v16: ending singkat, tanpa adegan panjang
   }
   closeDlg(); await wait(300); ending();
 }
@@ -2272,9 +2261,9 @@ function ending(){ document.body.classList.remove('cutscene');
   [['#rcrown','#rsash'],['#ccrown','#csash']].forEach(([c, sh]) => { $(c).src = svgURL('crown'); $(c).hidden = !good; $(sh).textContent = pin.n; $(sh).className = 'sash ' + pin.c; });
   portrait($('#cpor'), P.s, 150); $('#ctitle').textContent = good ? 'Selamat, ' + P.nama + '! Kamu Waste Warrior sejati!' : 'Hebat, ' + P.nama + '! Kamu sudah menyelesaikan 3 misi!';
   $('#csub').textContent = benar + ' dari ' + QN + ' pilihan tepat · ' + pin.j + ' · ' + pin.n;
-  const cel = $('#celeb'); cel.hidden = false; sfxN('tada'); setTimeout(() => jingle(good ? [523,659,784,1047,1319] : [523,659,784]), 500); celebConfetti();
+  const cel = $('#celeb'); cel.hidden = false; sfxN('tada');
   const go = () => { if (cel.hidden) return; cel.hidden = true; clearTimeout(cel.t); $('#end').hidden = false; fitEnd(); };
-  $('#cgo').onclick = go; cel.t = setTimeout(go, 4500);
+  $('#cgo').onclick = go; cel.t = setTimeout(go, 3000);
 }
 function celebConfetti(){ const c = $('#celeb'); for (let n = 0; n < 24; n++){ const d = document.createElement('i'); d.className = 'cconf'; d.style.left = Math.random() * 100 + '%'; d.style.background = ['#ffd23f','#7bd46a','#ff8a65','#64b5f6','#fff'][n % 5]; d.style.animationDelay = Math.random() * 2 + 's'; d.style.animationDuration = 2.5 + Math.random() * 2 + 's'; c.append(d); setTimeout(() => d.remove(), 7000); } }
 $('#copy').onclick = () => copyText($('#copy'), csv(lastLog ? [lastLog] : []), 'Salin log (CSV)');
