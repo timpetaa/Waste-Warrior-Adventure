@@ -504,7 +504,7 @@ html,body{height:100%}
 #rotate.intro{display:grid;cursor:pointer}#rotate .rskip{display:none;margin-top:14px;font-size:13px;opacity:.75}#rotate.intro .rskip{display:block}
 .dit.dghost{position:fixed!important;z-index:50;pointer-events:none;margin:0;animation:none!important;transform-origin:0 0;box-sizing:border-box;box-shadow:0 8px 14px rgba(0,0,0,.3);opacity:1}
 @media(max-height:460px) and (min-aspect-ratio:3/2){#materi.mstack .mbody{grid-template-columns:1fr!important;grid-template-areas:"sd" "sp" "ch" "ig";grid-template-rows:auto}#materi.mstack .mside{display:none!important}}
-html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#2b1d3a"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script></head>
 <body>
@@ -513,7 +513,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 <div id="opening" class="screen" hidden>
   <div class="card panel">
-    <h1 class="logo">Waste<br><span>Warrior</span><small class="lsub">Adventure</small></h1><small class="ver" style="display:block;text-align:center;font-size:11px;opacity:.6;margin-top:-4px">Versi 7</small>
+    <h1 class="logo">Waste<br><span>Warrior</span><small class="lsub">Adventure</small></h1><small class="ver" style="display:block;text-align:center;font-size:11px;opacity:.6;margin-top:-4px">Versi 8</small>
     <div class="cast"><canvas data-s="t06" width="53" height="105"></canvas><canvas data-s="t05" width="71" height="119"></canvas><canvas data-s="t01" width="50" height="114"></canvas><canvas data-s="t02" width="53" height="112"></canvas><canvas data-s="t09" width="38" height="80"></canvas><canvas data-s="t11" width="48" height="123"></canvas></div>
     <button id="tap" class="big">Ketuk untuk mulai</button>
     <div id="narr" hidden>
@@ -1277,7 +1277,7 @@ function fitZoom(box, c, safe = 1, max = 1){ const fits = () => box.scrollHeight
   lo = Math.max(.5, lo * safe); c.style.zoom = lo; return lo; }
 // layar lain juga dijaga supaya muat tanpa digulir (HP maupun laptop)
 const FITS = '#opening,#form,#idbox,#tutor,#welcome,#menu,#pause,#setbox,#celeb,#ffcard';
-setInterval(() => document.querySelectorAll(FITS).forEach(b => { if (b.hidden) return; const c = b.firstElementChild; if (c && (b.scrollHeight > b.clientHeight + 1 || b.scrollWidth > b.clientWidth + 1)) fitZoom(b, c, 1, parseFloat(c.style.zoom) || 1); }), 250);
+if (matchMedia('(pointer:fine)').matches) setInterval(() => document.querySelectorAll(FITS).forEach(b => { if (b.hidden) return; const c = b.firstElementChild; if (c && (b.scrollHeight > b.clientHeight + 1 || b.scrollWidth > b.clientWidth + 1)) fitZoom(b, c, 1, parseFloat(c.style.zoom) || 1); }), 250);
 addEventListener('resize', () => document.querySelectorAll(FITS).forEach(b => { const c = b.firstElementChild; if (c && b.id !== 'ffcard') c.style.zoom = ''; }));
 function fitEnd(){ const box = $('#end'); fitZoom(box, box.querySelector('.card')); }
 function materi(LIST = MATERI, who = 'saruwi', tag = 'Apel pagi · Materi dari Kepala Sekolah', role = 'Kepala Sekolah'){
