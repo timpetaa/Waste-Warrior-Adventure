@@ -2217,7 +2217,7 @@ const kirimSheet = rows => { obxSet(obx().concat(rows)); flushSheet(); };
 addEventListener('online', flushSheet); setTimeout(flushSheet, 3000);   // sisa antrean (mis. saat sinyal putus) dikirim ulang otomatis
 function sheetSync(L, status){
   const rows = csv(Object.assign([L], {raw:true})), H = rows[0];
-  const obj = (r, jenis) => { const o = {sheet:SHEET, jenis_baris:jenis, waktu_kirim:now()}; H.forEach((h, j) => o[h] = r[j] === undefined || r[j] === null ? '' : r[j]); return o; };
+  const obj = (r, jenis) => { const o = {sheet:SHEET, jenis_baris:jenis, waktu_kirim:now(), nama:(typeof P !== 'undefined' && P.nama) || ''}; H.forEach((h, j) => o[h] = r[j] === undefined || r[j] === null ? '' : r[j]); return o; };
   G.sheetQ = G.sheetQ || {};
   if (status === 'Berjalan'){ const out = []; rows.slice(1).forEach((r, i) => { if (G.ans[i] && !G.sheetQ[i]){ G.sheetQ[i] = 1; out.push(obj(r, 'per_tantangan')); } }); if (out.length) kirimSheet(out); }
   else if (G.sheetFinal !== status){ G.sheetFinal = status; kirimSheet(rows.slice(1).map(r => obj(r, 'akhir'))); }
